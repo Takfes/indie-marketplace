@@ -282,7 +282,7 @@ plugins:
         path: "plugins/python-development/skills/uv-package-manager"
     deps:
       # uv bootstraps python-quality-tools' whole tool loop (ruff/mypy/etc.
-      # all run via uvx); ruff/complexipy/radon/wily are the analyzers
+      # all run via uvx); ruff/complexipy/radon are the analyzers
       # python-scan, python-quality-tools, and python-workflow shell out to
       # directly.
       - command: uv
@@ -300,10 +300,6 @@ plugins:
       - command: radon
         install: uv tool install radon
         manual: "https://radon.readthedocs.io/en/latest/intro.html"
-
-      - command: wily
-        install: uv tool install wily
-        manual: "https://wily.readthedocs.io/en/latest/"
 
   # ---------------------------------------------------------------------------
   # thinktank — thinking, planning, and ideation skills

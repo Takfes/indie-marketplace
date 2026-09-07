@@ -115,10 +115,6 @@ def capture_golden_outputs():
 flake8 <file> --output-file=flake8_BEFORE.txt
 python ../python-scan/scripts/analyze_multi_metrics.py <file> --format json > complexity_BEFORE.json
 python ../python-scan/scripts/check_documentation.py <file> --format json > docs_BEFORE.json
-
-# For historical tracking (if available)
-wily build <src_dir>
-wily report <file> > wily_BEFORE.txt
 ```
 
 - [ ] flake8 baseline captured?

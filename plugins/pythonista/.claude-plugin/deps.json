@@ -18,10 +18,5 @@
     "command": "radon",
     "install": "uv tool install radon",
     "manual": "https://radon.readthedocs.io/en/latest/intro.html"
-  },
-  {
-    "command": "wily",
-    "install": "uv tool install wily",
-    "manual": "https://wily.readthedocs.io/en/latest/"
   }
 ]

@@ -178,7 +178,7 @@ Full catalog: `references/anti-patterns.md`.
 ### Primary stack: Ruff + Complexipy (recommended for new projects)
 
 ```bash
-uv tool install ruff complexipy radon wily
+uv tool install ruff complexipy radon
 
 ruff check src/                                 # fast linting (Rust, replaces flake8+plugins)
 complexipy src/ --max-complexity-allowed 15     # cognitive complexity (Rust)
@@ -209,10 +209,6 @@ For projects already on flake8, see `references/flake8_plugins_guide.md` (curate
 - Nesting depth: ≤ 3 levels
 - Docstring coverage: > 80% for public functions
 - Type-hint coverage: > 90% for public APIs
-
-### Historical tracking with Wily
-
-Trends matter, not just thresholds. Setup + CI integration: `references/cognitive_complexity_guide.md`.
 
 ## Common refactoring mistakes
 
@@ -263,5 +259,4 @@ Cannot improve algorithmic complexity (that's an algorithm change). Cannot add d
 6. Code easier for humans to understand
 7. No new security vulnerabilities
 8. Atomic, well-documented git history
-9. Wily trend -- complexity not increased vs previous commit
-10. Static analysis shows improvement
+9. Static analysis shows improvement

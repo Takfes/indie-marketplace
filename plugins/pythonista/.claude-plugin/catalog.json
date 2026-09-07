@@ -105,16 +105,6 @@
     "env": []
   },
   {
-    "name": "wily",
-    "type": "cli",
-    "command": "wily",
-    "install": "uv tool install wily",
-    "manual": "https://wily.readthedocs.io/en/latest/",
-    "source": "deps",
-    "required_by": [],
-    "env": []
-  },
-  {
     "name": "npx",
     "type": "cli",
     "command": "npx",

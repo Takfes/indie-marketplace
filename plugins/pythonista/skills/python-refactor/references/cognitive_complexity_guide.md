@@ -180,7 +180,7 @@ def process_single_item(item):   # NESTING RESET TO 0!
 ### Setup
 
 ```bash
-pip install ruff complexipy radon wily
+pip install ruff complexipy radon
 ```
 
 ### Complexipy: Dedicated Cognitive Complexity Tool
@@ -333,9 +333,6 @@ complexipy src/ --max-complexity-allowed 15
 
 # 3. Maintainability Index
 radon mi src/ -s
-
-# 4. Historical trend (optional)
-wily build src/ && wily report src/
 ```
 
 ---
@@ -354,7 +351,7 @@ wily build src/ && wily report src/
 
 ```bash
 # Install all tools
-pip install flake8 flake8-cognitive-complexity radon wily
+pip install flake8 flake8-cognitive-complexity radon
 
 # Combined analysis
 flake8 src/ --max-cognitive-complexity=15 --max-complexity=10
@@ -421,86 +418,6 @@ max-cognitive-complexity = 15  # SonarQube standard
 
 # Phase 4: Strict (new code only)
 max-cognitive-complexity = 10  # For greenfield code
-```
-
----
-
-## Historical Tracking with Wily
-
-**Monitor trends over time, not just thresholds.**
-
-### Setup
-
-```bash
-pip install wily
-
-# Build cache (once)
-wily build src/ -n 100  # Last 100 commits
-
-# Report per file
-wily report src/module.py
-
-# Diff between commits
-wily diff src/ -r HEAD~10..HEAD
-
-# Trend graph
-wily graph src/module.py complexity  # Opens browser
-
-# Rank most complex files
-wily rank src/ complexity
-```
-
-### CI Integration
-
-```yaml
-# .github/workflows/wily.yml
-name: Complexity Trend
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  wily:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 50  # Wily needs history
-
-      - name: Setup
-        run: pip install wily
-
-      - name: Build Wily Cache
-        run: wily build src/ -n 50
-
-      - name: Check for Regression
-        run: |
-          # Fail if complexity INCREASED compared to previous commit
-          wily diff src/ -r HEAD~1..HEAD --exit-zero
-          if wily diff src/ -r HEAD~1..HEAD | grep -q "increased"; then
-            echo "Complexity increased!"
-            exit 1
-          fi
-```
-
-### Dashboard Output
-
-```
-+--------------------------------------------------------------+
-|                    COMPLEXITY TREND                            |
-+--------------------------------------------------------------+
-| File: src/services/user_service.py                            |
-|                                                                |
-| Commit    Date       CC    MI    CoC                          |
-| -------------------------------------------                   |
-| abc123    2024-01-01  12    75    18                           |
-| def456    2024-01-15  10    78    15                           |
-| ghi789    2024-02-01   8    82    12                           |
-| jkl012    2024-02-15   6    85     9                           |
-|                                                                |
-| TREND: Improving (-50% complexity in 6 weeks)                 |
-+--------------------------------------------------------------+
 ```
 
 ---
