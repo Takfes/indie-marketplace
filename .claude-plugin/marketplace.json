@@ -74,12 +74,6 @@
       "source": "./plugins/browser"
     },
     {
-      "name": "codementor",
-      "description": "Git workflow and code review skills \u2014 cleanup, commit hygiene, and review excellence",
-      "version": "0.1.0",
-      "source": "./plugins/codementor"
-    },
-    {
       "name": "superpowers",
       "description": "obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook",
       "version": "0.1.0",

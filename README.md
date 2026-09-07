@@ -37,7 +37,6 @@ Available plugins:
 | `research` | `/plugin install research@indie-marketplace` |
 | `web-search` | `/plugin install web-search@indie-marketplace` |
 | `browser` | `/plugin install browser@indie-marketplace` |
-| `codementor` | `/plugin install codementor@indie-marketplace` |
 | `superpowers` | `/plugin install superpowers@indie-marketplace` |
 | `codex` | `/plugin install codex@indie-marketplace` |
 
@@ -73,7 +72,6 @@ copilot plugin install skillcraft@indie-marketplace
 - [research](#plugin-research) — research and reference MCP servers — Zotero library search and Google NotebookLM
 - [web-search](#plugin-web-search) — web search, scraping, and discovery skills — Exa semantic search, Firecrawl, recent social discussion, and YouTube lookup
 - [browser](#plugin-browser) — browser automation skill — general actions via the Playwright CLI
-- [codementor](#plugin-codementor) — git workflow and code review skills — cleanup, commit hygiene, and review excellence
 - [superpowers](#plugin-superpowers) — obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook
 - [codex](#plugin-codex) — OpenAI's Codex CLI integration — review, rescue, and related commands (vendored from openai/codex-plugin-cc)
 
@@ -89,6 +87,8 @@ copilot plugin install skillcraft@indie-marketplace
 | `handoff` | community | Compact a conversation into a handoff document for another agent |
 | `caveman` | community | Ultra-compressed communication mode — cuts output tokens while keeping technical accuracy |
 | `teach` | community | Teach the user a new skill or concept, within this workspace |
+| `git-cleanup` | community | Safely analyze and clean up local git branches and worktrees — merged, superseded, or active |
+| `git-commit` | community | Conventional commit message analysis, intelligent staging, and message generation |
 | `hooks/notify` | local | Stop hook — sound alert when Claude finishes responding |
 | `hooks/permission-alert` | local | Notification hook — sound alert when a permission prompt is waiting |
 
@@ -315,18 +315,6 @@ copilot plugin install skillcraft@indie-marketplace
 | CLI | Install |
 |---|---|
 | `playwright-cli` | `npm install -g @playwright/cli@latest` |
-
-</details>
-
-<a id="plugin-codementor"></a>
-<details>
-<summary><strong>codementor</strong> — git workflow and code review skills — cleanup, commit hygiene, and review excellence</summary>
-
-| Skill | Source | Description |
-|---|---|---|
-| `git-cleanup` | community | Safely analyze and clean up local git branches and worktrees — merged, superseded, or active |
-| `code-review-excellence` | community | Effective code review practices — constructive feedback, catching bugs early, mentoring |
-| `git-commit` | community | Conventional commit message analysis, intelligent staging, and message generation |
 
 </details>
 

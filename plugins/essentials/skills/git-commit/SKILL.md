@@ -82,7 +82,18 @@ git add -p
 
 **Never commit secrets** (.env, credentials.json, private keys).
 
-### 3. Generate Commit Message
+### 3. Run Verification
+
+Before drafting a message or committing, detect applicable tooling in the target repo and run what's found — never commit knowingly broken code:
+
+- **Tests**: a `test`/`tests` script in `package.json`, a `pytest`/`unittest` setup (`pyproject.toml`, `pytest.ini`, `setup.cfg`), a `Makefile` `test` target, `go test`, `cargo test`, etc.
+- **Lint**: `lint` script in `package.json`, `ruff`/`flake8`/`eslint` config present, a `Makefile` `lint` target.
+- **Type check**: `tsc`/`typecheck` script, `mypy`/`pyright` config.
+- **Build**: `build` script in `package.json`, a `Makefile` `build` target.
+
+Run only what's actually detected. If a run fails, stop and report the failure instead of continuing to message generation — fix or ask before proceeding. If nothing applicable is detected, skip this step cleanly with no error; a minimal repo with no configured tooling is not a failure.
+
+### 4. Generate Commit Message
 
 Analyze the diff to determine:
 
@@ -90,7 +101,18 @@ Analyze the diff to determine:
 - **Scope**: What area/module is affected?
 - **Description**: One-line summary of what changed (present tense, imperative mood, <72 chars)
 
-### 4. Execute Commit
+### 5. Validate Commit Message
+
+Before committing, check the drafted message against this skill's own Conventional Commit Format section above:
+
+- **Type** is present and is one of the types listed in Commit Types (or carries a `!` for a breaking change).
+- **Scope** (if present) is a single parenthesized token — no spaces, no empty parens.
+- **Description** is present and non-empty.
+- **Subject line** (`<type>[scope]: <description>`, first line only) is <=72 characters.
+
+If any check fails, regenerate the message rather than committing it — never proceed to Execute Commit with a message that fails this check.
+
+### 6. Execute Commit
 
 ```bash
 # Single line

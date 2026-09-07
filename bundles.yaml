@@ -218,8 +218,8 @@ plugins:
       # Layer 1 (judgment) of the pythonista pipeline. Merged from
       # mattpocock/code-review (two-axis skeleton, parallel dispatch, Fowler
       # smell baseline), codementor/code-review-excellence (severity
-      # taxonomy, harvested — source skill left in place), and
-      # existential-birds/beagle's python-code-review +
+      # taxonomy, harvested — source skill since retired, see issue #88),
+      # and existential-birds/beagle's python-code-review +
       # review-verification-protocol (Gates workflow, anti-confabulation
       # gate 0, valid-patterns/context-sensitive tables) — none vendored,
       # harvest-don't-vendor per the pythonista v2 plan. Hand-maintained —
@@ -835,28 +835,6 @@ plugins:
         manual: "https://github.com/microsoft/playwright-cli"
 
   # ---------------------------------------------------------------------------
-  # codementor — git workflow and code review hygiene skills.
-  # ---------------------------------------------------------------------------
-  - name: codementor
-    description: Git workflow and code review skills — cleanup, commit hygiene, and review excellence
-    version: "0.1.0"
-    skills:
-      - name: git-cleanup
-        source: community
-        repo: "https://github.com/trailofbits/skills"
-        path: "plugins/git-cleanup/skills/git-cleanup"
-
-      - name: code-review-excellence
-        source: community
-        repo: "https://github.com/wshobson/agents"
-        path: "plugins/developer-essentials/skills/code-review-excellence"
-
-      - name: git-commit
-        source: community
-        repo: "https://github.com/github/awesome-copilot"
-        path: "skills/git-commit"
-
-  # ---------------------------------------------------------------------------
   # superpowers — obra's methodology skills library (TDD, systematic
   # debugging, brainstorming, code review, plans, git worktrees, ...) plus
   # its SessionStart hook, which injects the 'using-superpowers' skill into
@@ -948,6 +926,16 @@ plugins:
         source: community
         repo: "https://github.com/mattpocock/skills"
         path: "skills/productivity/teach"
+
+      - name: git-cleanup
+        source: community
+        repo: "https://github.com/trailofbits/skills"
+        path: "plugins/git-cleanup/skills/git-cleanup"
+
+      - name: git-commit
+        source: community
+        repo: "https://github.com/github/awesome-copilot"
+        path: "skills/git-commit"
     deps:
       # gh has no skill of its own in this marketplace — a bare catalog
       # entry instead of a hand-authored one. `gh auth login` stays manual.

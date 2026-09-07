@@ -40,6 +40,16 @@
     "env": []
   },
   {
+    "name": "git-cleanup",
+    "type": "skill",
+    "env": []
+  },
+  {
+    "name": "git-commit",
+    "type": "skill",
+    "env": []
+  },
+  {
     "name": "gh",
     "type": "cli",
     "command": "gh",

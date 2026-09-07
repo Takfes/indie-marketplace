@@ -23,11 +23,11 @@ Orchestrator for the pythonista pipeline. One skill, a recipe argument selects w
 |---|---|
 | `critique` (default) | `scan -> review -> report` — read-only, zero checkpoints |
 | `tidy` | `scan -> [approve plan] -> patterns -> quality-tools -> verify -> [approve terminal act]` |
-| `ship-it` | `scan -> [approve plan] -> document -> patterns -> quality-tools -> [elect deep work] -> verify -> [approve commit] -> git-commit` |
+| `ship-it` | `scan -> [approve plan] -> document -> patterns -> quality-tools -> [elect deep work] -> verify -> [approve commit] -> commit` |
 
 **No recipe argument runs `critique`.** Never select `tidy` or `ship-it` unless the user names that recipe explicitly, by that name — do not infer either from phrases like "clean this up" alone.
 
-`tidy` and `ship-it` hand off to `python-document`, `python-patterns`, and `python-quality-tools` by name — all three exist in this marketplace; `tidy` is reachable end-to-end and `ship-it`'s safe tier through `verify` is too. Deep-work stages (`python-testing-patterns`, `python-refactor`, `python-performance-optimization`) and `git-commit` remain electable/soft-dependency as described below.
+`tidy` and `ship-it` hand off to `python-document`, `python-patterns`, and `python-quality-tools` by name — all three exist in this marketplace; `tidy` is reachable end-to-end and `ship-it`'s safe tier through `verify` is too. Deep-work stages (`python-testing-patterns`, `python-refactor`, `python-performance-optimization`) remain electable as described below; `ship-it`'s commit step is inlined and names no other plugin.
 
 ## `critique` — scan -> review -> report
 
@@ -59,7 +59,7 @@ After the safe tier (`document` -> `patterns` -> `quality-tools`), before `verif
 
 ### 3. Approve the terminal act
 
-- **`ship-it`**: draft a Conventional Commits message from the accumulated diff, present the diff and the message, and do not invoke `git-commit` until approved.
+- **`ship-it`**: draft a Conventional Commits message from the accumulated diff, present the diff and the message, and do not commit until approved.
 - **`tidy`**: there is no commit. Mutations from `patterns`/`quality-tools` (and any deep-work stage) are already applied to the working tree as they run — this checkpoint presents the full diff since the scan and asks the user to keep or revert it. Never leave uncommitted mutations without asking.
 
 ## `tidy` — scan -> patterns -> quality-tools -> verify
@@ -70,7 +70,7 @@ After the safe tier (`document` -> `patterns` -> `quality-tools`), before `verif
 4. **Verify.** Re-run the scan and diff it against the step-1 baseline to confirm the mutated stages' evidence improved, or at least didn't regress. If the target has a discoverable test suite, run it and report pass/fail. If it doesn't, say so explicitly rather than claiming behavior is verified.
 5. **Checkpoint: approve the terminal act** (see above). `tidy` never commits — that's `ship-it`'s job.
 
-## `ship-it` — scan -> document -> patterns -> quality-tools -> [deep work] -> verify -> git-commit
+## `ship-it` — scan -> document -> patterns -> quality-tools -> [deep work] -> verify -> commit
 
 1. Run the scan: same entry point as above.
 2. **Checkpoint: approve the plan** (see above), including `python-document`.
@@ -79,13 +79,13 @@ After the safe tier (`document` -> `patterns` -> `quality-tools`), before `verif
 5. Run any elected deep-work stage(s), attaching the relevant scan evidence to each.
 6. **Verify.** Same as `tidy`'s verify step: re-run the scan and diff against the step-1 baseline, run the test suite if one exists, report unresolved gaps plainly.
 7. **Checkpoint: approve the commit** (see above).
-8. **Soft-dependency probe.** Before invoking, confirm the `git-commit` skill (from the `codementor` plugin) is actually available in this session. If it isn't, don't fail the recipe: tell the user it's unavailable, then either present the drafted Conventional Commits message and `git commit` command for them to run themselves, or run `git commit` directly with that message if the user asks you to. Never silently skip the commit and never silently substitute a different commit workflow without saying so.
+8. **Commit.** With the message approved in step 7, stage the changes from the accumulated diff and run `git commit` with that message — a single-line `git commit -m "<message>"` for a one-line message, or a heredoc-style invocation when the message has a body/footer. Report the resulting commit.
 
 ## Explicit boundaries
 
 - Never select `tidy` or `ship-it` unless the user names the recipe explicitly, by that name. With no argument, always run `critique`.
 - `critique` never writes a file, never edits code, and never runs a mutating tool.
 - `tidy` and `ship-it` never run a mutating stage before the plan checkpoint is approved. `ship-it` never enters a deep-work stage without explicit consent at the "elect deep work" checkpoint.
-- `ship-it` never invokes `git-commit` before the commit checkpoint is approved, and never fails the whole recipe just because `git-commit` is unavailable — degrade per the soft-dependency probe above instead.
+- `ship-it` never runs `git commit` before the commit checkpoint is approved.
 - `python-quality-tools` is never proposed as skippable, in either recipe.
 - If a scan analyzer can't run (a missing dependency like `radon`/`complexipy`), report that category as unavailable rather than trying to install anything.
