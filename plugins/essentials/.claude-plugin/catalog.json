@@ -15,6 +15,11 @@
     "env": []
   },
   {
+    "name": "branch-rescue",
+    "type": "skill",
+    "env": []
+  },
+  {
     "name": "grill-me",
     "type": "skill",
     "env": []
