@@ -14,6 +14,12 @@
       "source": "./plugins/skillcraft"
     },
     {
+      "name": "brain-dump",
+      "description": "Catches long voice brain dumps, asks a few clarifying questions, and rewrites them into Task / Why / Guardrails / Done looks like. Short prompts pass untouched; prefix raw to skip.",
+      "version": "0.1.0",
+      "source": "./plugins/brain-dump"
+    },
+    {
       "name": "pythonista",
       "description": "Python development, packaging, testing, and refactoring skills",
       "version": "0.1.0",
