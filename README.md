@@ -215,7 +215,6 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 | `prototype` | community | Build a throwaway prototype to sanity-check a design question |
 | `research` | community | Investigate a question against primary sources and capture findings as a Markdown file |
 | `retro` | community | Look back over a coding session and suggest improvements to the agent's environment |
-| `resolving-merge-conflicts` | community | Resolve an in-progress git merge/rebase conflict |
 | `setup-matt-pocock-skills` | community | One-time setup for issue tracker, triage labels, and domain doc layout |
 | `tdd` | community | Test-driven development — red/green/refactor and integration tests |
 | `to-spec` | community | Turn the current conversation into a spec published to the issue tracker |
