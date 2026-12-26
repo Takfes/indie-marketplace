@@ -2,4 +2,4 @@
 
 - **Repo:** https://github.com/mattpocock/skills
 - **Path:** `skills/in-progress/claude-handoff`
-- **Fetched:** 2026-08-24
+- **Fetched:** 2026-12-27

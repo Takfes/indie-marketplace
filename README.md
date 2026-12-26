@@ -209,9 +209,12 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 | `domain-modeling` | community | Build and sharpen a project's domain model and ADRs |
 | `grill-with-docs` | community | Relentless interview to sharpen a plan, generating ADRs and a glossary as you go |
 | `implement` | community | Implement a piece of work from a spec or set of tickets |
+| `implement-spec` | community | Implement a whole spec and its tickets in one run, using parallel subagents and one integration branch |
 | `improve-codebase-architecture` | community | Scan a codebase for deepening opportunities and present them as an HTML report |
+| `pr` | community | Write a pull request body — a small visual, before/after evidence, and merge risk |
 | `prototype` | community | Build a throwaway prototype to sanity-check a design question |
 | `research` | community | Investigate a question against primary sources and capture findings as a Markdown file |
+| `retro` | community | Look back over a coding session and suggest improvements to the agent's environment |
 | `resolving-merge-conflicts` | community | Resolve an in-progress git merge/rebase conflict |
 | `setup-matt-pocock-skills` | community | One-time setup for issue tracker, triage labels, and domain doc layout |
 | `tdd` | community | Test-driven development — red/green/refactor and integration tests |
@@ -328,6 +331,7 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 | Skill | Source | Description |
 |---|---|---|
 | `brainstorming` | community | Explore intent, requirements, and design before creative or feature work |
+| `diagnosing-superpowers` | community | Work out what went wrong in a session that used superpowers, from its transcripts |
 | `dispatching-parallel-agents` | community | Dispatch 2+ independent tasks to parallel subagents |
 | `executing-plans` | community | Execute a written implementation plan with review checkpoints |
 | `finishing-a-development-branch` | community | Decide how to integrate finished work — merge, PR, or cleanup |
