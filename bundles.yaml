@@ -8,10 +8,19 @@
 #   push reaches installed copies. A fixed string keeps users on their cached
 #   copy until someone changes it.
 #
-# plugin.source values:
-#   (omitted) — built locally from skills/ entries below
-#   external  — third-party plugin repo; referenced in marketplace.json only,
-#               never built locally. Fields: url, description, version.
+# A plugin is built locally from its skills/hooks entries unless it has a
+# `vendor:` or `link:` block (below).
+#
+# plugin.dir (optional): folder under plugins/, when it isn't the plugin name.
+#
+# plugin.manifest_name (optional): the name inside plugin.json, when it must
+# differ from the marketplace name.
+#
+# plugin.dependencies (optional, list): plugin names installed along with this
+# one. A plugin with only this is a bundle.
+#
+# plugin.link (optional): the plugin is not copied here. marketplace.json points
+# at `path` inside the git repo `url`, pinned to the full commit `sha`.
 #
 # skill.source values (for locally-built plugins only):
 #   local     — skill lives in skills/<name>/ in this repo (you own it)
@@ -44,6 +53,10 @@
 #     path — subdirectory inside the repo containing the plugin
 #     ref  — optional git tag/branch/sha to pin to (omit to track the
 #            default branch)
+#     include     — optional list of files/folders under `path` to copy
+#     notices     — licence files, from the repo root, to copy in
+#     unversioned — drop the author's `version` from plugin.json
+#     defaults    — override userConfig defaults in plugin.json
 #
 # MCP servers are not declared here. Their JSON and setup pages are plain
 # files in skills/setup/servers/ (the mcp-servers plugin). CLI tools a
@@ -51,7 +64,7 @@
 #
 # To add a skill:          add an entry under the plugin's skills list, run build.py
 # To add a local plugin:   add a new block under plugins (no source:), run build.py
-# To add external plugin:  add a block with source: external + url:, run build.py
+# To link a plugin:        add a block with a link: block, run build.py
 # To add an MCP server:    add servers/<name>.{md,json} under skills/setup/
 # To vendor a whole plugin: add a new block with a vendor: block, run build.py --fetch
 # =============================================================================
@@ -100,14 +113,102 @@ plugins:
         path: "plugins/plugin-dev/skills/agent-development"
 
   # ---------------------------------------------------------------------------
-  # mods — Claude Code mods (one hooks module), no skills
-  # Hand-authored: plugins/mods/hooks/register.ts loads each mod from its own
-  # plugins/mods/hooks/<mod-name>/ folder (a plugin names exactly one hooks
-  # module). Hooks and README.md are edited in place; build.py only
-  # regenerates its plugin.json and marketplace entry.
+  # mods — Claude Code mods. Everything sits under plugins/mods/, one plugin
+  # per mod. `mods` itself holds no code: it lists the others as dependencies,
+  # so installing it installs them all. To add a mod, add its plugin here and
+  # its name to that list.
+  #
+  # `ref:` / `sha:` record the exact upstream commit of each third-party mod.
+  # To update one, change the commit, run ./build.py, and review the diff:
+  # mods run with your permissions.
   # ---------------------------------------------------------------------------
   - name: mods
-    description: Claude Code mods — brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)
+    dir: mods/mods
+    # mods-panel's own manifest is also named `mods`, and Claude Code loads
+    # only one hooks module per manifest name. Installing still says `mods`.
+    manifest_name: mods-bundle
+    description: All the Claude Code mods in this marketplace, in one install
+    dependencies:
+      - brain-dump
+      - filetree
+      - savvy-progress
+      - cache-tax
+      - blast-radius
+      - replay-theater
+      - chat-inventory
+      - mods-panel
+
+  # Ours, hand-authored in place.
+  - name: brain-dump
+    dir: mods/brain-dump
+    description: Turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions
+
+  - name: filetree
+    dir: mods/filetree
+    description: File tree with git status that shows what Claude is reading and editing (by Kurt Buhler, MIT)
+    vendor:
+      repo: "https://github.com/data-goblin/claude-code-filetree"
+      path: "."
+      ref: "d8049eabac3682b94d6a30da5f66a7f20027f65f"
+      include: [.claude-plugin/plugin.json, hooks, types/index.d.ts, types/options.d.ts, types/base64.d.ts, third-party, LICENSE, ACKNOWLEDGEMENTS.md, README.md]
+      unversioned: true
+      defaults: { work: "off" } # "Follow work" can move the session to another repo
+
+  - name: savvy-progress
+    dir: mods/savvy-progress
+    description: Progress bar above the prompt and a live subagent panel (by johnnyvizz, MIT)
+    vendor:
+      repo: "https://github.com/JohnnyVizz/claude-kit"
+      path: "plugins/savvy-progress"
+      ref: "c871c153ead54ad9547cc717d0f3e5a676c73986"
+      notices: [LICENSE]
+      unversioned: true
+
+  - name: cache-tax
+    dir: mods/cache-tax
+    description: Shows the cost of a cold prompt cache and can keep it warm with /keepwarm (by Karan Bansal, MIT)
+    vendor:
+      repo: "https://github.com/karanb192/cache-tax"
+      path: "."
+      ref: "8ccc1d7c02c3d4c0edf8831742e503bd0166effa" # v2.8.0
+      include: [.claude-plugin/plugin.json, hooks, types, LICENSE, README.md]
+      unversioned: true
+      defaults: { autoWarm: "off" } # keepwarm pings cost tokens
+
+  - name: blast-radius
+    dir: mods/blast-radius
+    description: Holds risky shell commands and shows what they would change (Anthropic playground, Apache-2.0)
+    vendor:
+      repo: "https://github.com/anthropics/claude-code-playground"
+      path: "claude-code/mods/blast-radius"
+      ref: "569c5283d9a0a7ee7938df85bb32e4f48cbb8c86"
+      notices: [LICENSE]
+      unversioned: true
+
+  - name: replay-theater
+    dir: mods/replay-theater
+    description: Step through the file edits of the last turn, one diff at a time (Anthropic playground, Apache-2.0)
+    vendor:
+      repo: "https://github.com/anthropics/claude-code-playground"
+      path: "claude-code/mods/replay-theater"
+      ref: "569c5283d9a0a7ee7938df85bb32e4f48cbb8c86"
+      notices: [LICENSE]
+      unversioned: true
+
+  # No licence upstream, so these two are linked at a pinned commit, not copied.
+  - name: chat-inventory
+    description: Side pane with this chat's to-dos, connectors, skills and files (by Ben AI, via kasuken/claude-mods)
+    link:
+      url: "https://github.com/kasuken/claude-mods"
+      path: "plugins/chat-inventory"
+      sha: "810026d96ef136bc8e20d4dc1bf189ce819f592a"
+
+  - name: mods-panel
+    description: The /mods panel that lists installed mods (by Ben AI, via kasuken/claude-mods)
+    link:
+      url: "https://github.com/kasuken/claude-mods"
+      path: "plugins/mods"
+      sha: "810026d96ef136bc8e20d4dc1bf189ce819f592a"
 
   # ---------------------------------------------------------------------------
   # mcp-servers — a menu of MCP servers, one text-only skill. Deliberately no

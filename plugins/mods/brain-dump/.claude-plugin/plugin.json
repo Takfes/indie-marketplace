@@ -1,0 +1,8 @@
+{
+  "name": "brain-dump",
+  "description": "Turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions",
+  "author": {
+    "name": "Takis Fessas",
+    "url": "https://github.com/Takfes"
+  }
+}

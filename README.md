@@ -27,7 +27,7 @@ Available plugins:
 |---|---|
 | `essentials` | `/plugin install essentials@indie-marketplace` |
 | `skillcraft` | `/plugin install skillcraft@indie-marketplace` |
-| `mods` | `/plugin install mods@indie-marketplace` |
+| `mods` | `/plugin install mods@indie-marketplace` (installs every mod below) |
 | `mcp-servers` | `/plugin install mcp-servers@indie-marketplace` |
 | `pythonista` | `/plugin install pythonista@indie-marketplace` |
 | `thinktank` | `/plugin install thinktank@indie-marketplace` |
@@ -51,7 +51,7 @@ claude plugin marketplace update indie-marketplace
 claude plugin update <plugin>@indie-marketplace
 ```
 
-`codex` is the exception: it is pinned to an upstream release.
+`codex` is the exception: it is pinned to an upstream release. Third-party mods are pinned to a commit in `bundles.yaml` and change only when you move it.
 
 ### Other Agents
 
@@ -75,7 +75,7 @@ copilot plugin install skillcraft@indie-marketplace
 
 - [essentials](#plugin-essentials) — always-on baseline: session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
 - [skillcraft](#plugin-skillcraft) — meta-skills for managing, creating, and distributing skills and agents
-- [mods](#plugin-mods) — Claude Code mods: hooks that change Claude Code's own behaviour (brain-dump)
+- [mods](#plugin-mods) — Claude Code mods, installed as one bundle
 - [mcp-servers](#plugin-mcp-servers) — a menu of MCP servers with guided setup
 - [pythonista](#plugin-pythonista) — Python development, packaging, testing, and refactoring skills
 - [thinktank](#plugin-thinktank) — thinking, planning, and ideation skills
@@ -134,13 +134,22 @@ copilot plugin install skillcraft@indie-marketplace
 
 <a id="plugin-mods"></a>
 <details>
-<summary><strong>mods</strong> — Claude Code mods — hooks that change Claude Code's own behaviour</summary>
+<summary><strong>mods</strong> — every Claude Code mod in this marketplace, in one install</summary>
 
-One hooks module (`plugins/mods/hooks/register.ts`) loads every mod from its own folder; see `plugins/mods/README.md` to add one.
+Each mod is its own plugin under `plugins/mods/`; `mods` lists them as dependencies. Each one can also be installed on its own. See [`plugins/mods/README.md`](plugins/mods/README.md) for authors, licences, changed defaults and how to update or add one.
 
-| Mod | Source | Description |
+| Plugin | Source | Description |
 |---|---|---|
-| `brain-dump` | local | Catches typed prompts of 120+ words, asks up to 3 clarifying questions, and rewrites them into Task / Why / Guardrails / Done looks like; `raw:` or Esc sends as typed |
+| `brain-dump` | local | Rewrites typed prompts of 120+ words into Task / Why / Guardrails / Done looks like |
+| `filetree` | [data-goblin](https://github.com/data-goblin/claude-code-filetree) | File tree showing git status and what Claude is touching |
+| `savvy-progress` | [JohnnyVizz](https://github.com/JohnnyVizz/claude-kit) | Progress bar and subagent panel |
+| `cache-tax` | [karanb192](https://github.com/karanb192/cache-tax) | Cold-cache cost warning and `/keepwarm` |
+| `blast-radius` | [Anthropic](https://github.com/anthropics/claude-code-playground) | Holds risky shell commands until you approve |
+| `replay-theater` | [Anthropic](https://github.com/anthropics/claude-code-playground) | Steps through the last turn's edits |
+| `chat-inventory` | [kasuken](https://github.com/kasuken/claude-mods) (linked) | This chat's to-dos, connectors, skills and files |
+| `mods-panel` | [kasuken](https://github.com/kasuken/claude-mods) (linked) | `/mods` panel listing installed mods |
+
+"You should know" is built in: `/plugin enable cc-plugin-you-should-know@builtin`.
 
 </details>
 
@@ -419,7 +428,7 @@ Every plugin and every skill in this marketplace is declared in `bundles.yaml`. 
 - `source: local` — the skill lives in `skills/<name>/` in this repo, and you own it
 - `source: community` — the skill is fetched at build time from a `repo:` (git URL) and `path:` (subdirectory inside that repo)
 
-See `bundles.yaml`'s own header comments for the full field-by-field reference. MCP servers are not declared there: they are plain files under `skills/setup/servers/`.
+A plugin can instead be copied whole from a repo (`vendor:`), linked from one without copying (`link:`), or be a bundle of other plugins (`dependencies:`). See `bundles.yaml`'s own header comments for the full field-by-field reference. MCP servers are not declared there: they are plain files under `skills/setup/servers/`.
 
 To add, remove, or move a skill, edit `bundles.yaml`; `build.py` regenerates the manifests and plugin output from it. The skill tables in this README are maintained by hand, so update them in the same change.
 
