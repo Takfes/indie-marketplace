@@ -1233,10 +1233,12 @@ def build_plugin(plugin: dict, owner: dict, fetch: bool, fetch_only: bool = Fals
     if plugin.get("catalog"):
         write_catalog_json(plugin, plugin_dir)
 
+    # No default version: without one, Claude Code versions the plugin by git
+    # commit, so installed copies pick up every change.
     plugin_json = {
         "name": name,
         "description": plugin.get("description", ""),
-        "version": plugin.get("version", "0.1.0"),
+        **_version_field(plugin),
         "author": owner,
     }
     (claude_plugin_dir / "plugin.json").write_text(
@@ -1249,12 +1251,16 @@ def build_plugin(plugin: dict, owner: dict, fetch: bool, fetch_only: bool = Fals
 # Marketplace manifest
 # ---------------------------------------------------------------------------
 
+def _version_field(p: dict) -> dict:
+    return {"version": p["version"]} if p.get("version") else {}
+
+
 def _plugin_manifest_entry(p: dict) -> dict:
     """Build a single plugin entry for marketplace.json."""
     return {
         "name": p["name"],
         "description": p.get("description", ""),
-        "version": p.get("version", "0.1.0"),
+        **_version_field(p),
         "source": f"./plugins/{p['name']}",
     }
 

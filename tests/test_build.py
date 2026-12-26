@@ -486,3 +486,29 @@ plugins:
     result = run_build(project)
     assert result.returncode != 0
     assert "missing required `command`" in result.stdout
+
+
+def test_version_is_written_only_when_bundles_yaml_sets_one(project):
+    # A version Claude Code can't see changing means installed plugins never
+    # update, so build.py must not invent one.
+    write_bundles(
+        project,
+        """
+marketplace:
+  name: test
+  owner: { name: tester }
+plugins:
+  - name: unpinned
+  - name: pinned
+    version: "1.2.3"
+""",
+    )
+    result = run_build(project)
+    assert result.returncode == 0, result.stderr
+    market = json.loads((project / ".claude-plugin/marketplace.json").read_text())
+    entries = {p["name"]: p for p in market["plugins"]}
+    assert "version" not in entries["unpinned"]
+    assert entries["pinned"]["version"] == "1.2.3"
+    for name, entry in entries.items():
+        manifest = json.loads((project / f"plugins/{name}/.claude-plugin/plugin.json").read_text())
+        assert manifest.get("version") == entry.get("version")

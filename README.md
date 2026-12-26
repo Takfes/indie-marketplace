@@ -41,6 +41,17 @@ Available plugins:
 | `superpowers` | `/plugin install superpowers@indie-marketplace` |
 | `codex` | `/plugin install codex@indie-marketplace` |
 
+### Updates
+
+Plugins carry no version number, so every new commit is a new version. Auto-update is off by default for third-party marketplaces: turn it on under `/plugin` → **Marketplaces**, or update by hand:
+
+```
+claude plugin marketplace update indie-marketplace
+claude plugin update <plugin>@indie-marketplace
+```
+
+`codex` is the exception: it is pinned to an upstream release.
+
 ### Other Agents
 
 The `.claude-plugin/` manifests in this repo are also directly compatible with Codex CLI and GitHub Copilot CLI — no separate build or manifest needed.
