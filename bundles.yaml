@@ -3,6 +3,11 @@
 # =============================================================================
 # Single source of truth for what goes into each plugin.
 #
+# plugin.version (optional):
+#   Leave it out. Claude Code then versions a plugin by git commit, so every
+#   push reaches installed copies. A fixed string keeps users on their cached
+#   copy until someone changes it.
+#
 # plugin.source values:
 #   (omitted) — built locally from skills/ entries below
 #   external  — third-party plugin repo; referenced in marketplace.json only,
@@ -148,7 +153,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: skillcraft
     description: AI toolkit provisioning and meta-skills
-    version: "0.1.0"
     color: "#1a1a1a"
     skills:
       # Custom skills (source of truth is skills/ in this repo)
@@ -186,14 +190,12 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: mods
     description: Claude Code mods — brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)
-    version: "0.1.0"
 
   # ---------------------------------------------------------------------------
   # pythonista — Python development skills
   # ---------------------------------------------------------------------------
   - name: pythonista
     description: Python development, packaging, testing, and refactoring skills
-    version: "0.1.0"
     catalog: true
     mcp:
       # Keyless on the free tier (lower rate limits); no env var required.
@@ -322,7 +324,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: thinktank
     description: Thinking, planning, and ideation skills — custom and community-sourced
-    version: "0.1.0"
     skills:
       # Custom skills (source of truth is skills/ in this repo)
       - name: clarity
@@ -368,7 +369,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: mattpocock
     description: Matt Pocock's engineering skills — spec-driven development, TDD, code review, architecture
-    version: "0.1.0"
     skills:
       # Wildcard group entry: fetches every skill directory found directly
       # under skills/engineering/ in one clone (see bundles.yaml header).
@@ -383,7 +383,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: officetools
     description: Create and edit Office documents — docx, pdf, pptx, and xlsx
-    version: "0.1.0"
     skills:
       - name: docx
         source: community
@@ -412,7 +411,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: frontend
     description: Frontend design and UI craft skills — design, iterate, and critique frontend interfaces
-    version: "0.1.0"
     skills:
       - name: frontend-design
         source: community
@@ -436,7 +434,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: database
     description: SQL and data engineering skills — query review, optimization, Azure Kusto, and table profiling
-    version: "0.1.0"
     catalog: true
     mcp:
       # Postgres-only, query-plan analysis + index tuning. Docker-only —
@@ -594,7 +591,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: azdevops
     description: DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps
-    version: "0.1.0"
     catalog: true
     mcp:
       # Official Azure MCP server (microsoft/mcp), 40+ services. Auth via
@@ -720,7 +716,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: research
     description: Research and reference MCP servers — Zotero library search and Google NotebookLM
-    version: "0.1.0"
     catalog: true
     mcp:
       # zotero-mcp (PyPI zotero-mcp, MIT). Defaults to local mode
@@ -766,7 +761,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: web-search
     description: Web search, scraping, and discovery skills — Exa semantic search, Firecrawl, recent social discussion, and YouTube lookup
-    version: "0.1.0"
     catalog: true
     mcp:
       # Semantic web search and page fetch via Exa's stdio MCP package.
@@ -829,7 +823,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: browser
     description: Browser automation skill — general actions via the Playwright CLI
-    version: "0.1.0"
     catalog: true
     skills:
       # Upstream's own CLI + skill: general browser actions plus its own
@@ -854,7 +847,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: superpowers
     description: obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook
-    version: "0.1.0"
     catalog: true
     hooks:
       source: community
@@ -898,7 +890,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: essentials
     description: Always-on baseline — session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
-    version: "0.1.0"
     catalog: true
     skills:
       # Custom skills (source of truth is skills/ in this repo)

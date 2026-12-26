@@ -10,79 +10,66 @@
     {
       "name": "skillcraft",
       "description": "AI toolkit provisioning and meta-skills",
-      "version": "0.1.0",
       "source": "./plugins/skillcraft"
     },
     {
       "name": "mods",
       "description": "Claude Code mods \u2014 brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)",
-      "version": "0.1.0",
       "source": "./plugins/mods"
     },
     {
       "name": "pythonista",
       "description": "Python development, packaging, testing, and refactoring skills",
-      "version": "0.1.0",
       "source": "./plugins/pythonista"
     },
     {
       "name": "thinktank",
       "description": "Thinking, planning, and ideation skills \u2014 custom and community-sourced",
-      "version": "0.1.0",
       "source": "./plugins/thinktank"
     },
     {
       "name": "mattpocock",
       "description": "Matt Pocock's engineering skills \u2014 spec-driven development, TDD, code review, architecture",
-      "version": "0.1.0",
       "source": "./plugins/mattpocock"
     },
     {
       "name": "officetools",
       "description": "Create and edit Office documents \u2014 docx, pdf, pptx, and xlsx",
-      "version": "0.1.0",
       "source": "./plugins/officetools"
     },
     {
       "name": "frontend",
       "description": "Frontend design and UI craft skills \u2014 design, iterate, and critique frontend interfaces",
-      "version": "0.1.0",
       "source": "./plugins/frontend"
     },
     {
       "name": "database",
       "description": "SQL and data engineering skills \u2014 query review, optimization, Azure Kusto, and table profiling",
-      "version": "0.1.0",
       "source": "./plugins/database"
     },
     {
       "name": "azdevops",
       "description": "DevOps and infrastructure skills \u2014 containers, Kubernetes, CI/CD, and Azure DevOps",
-      "version": "0.1.0",
       "source": "./plugins/azdevops"
     },
     {
       "name": "research",
       "description": "Research and reference MCP servers \u2014 Zotero library search and Google NotebookLM",
-      "version": "0.1.0",
       "source": "./plugins/research"
     },
     {
       "name": "web-search",
       "description": "Web search, scraping, and discovery skills \u2014 Exa semantic search, Firecrawl, recent social discussion, and YouTube lookup",
-      "version": "0.1.0",
       "source": "./plugins/web-search"
     },
     {
       "name": "browser",
       "description": "Browser automation skill \u2014 general actions via the Playwright CLI",
-      "version": "0.1.0",
       "source": "./plugins/browser"
     },
     {
       "name": "superpowers",
       "description": "obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook",
-      "version": "0.1.0",
       "source": "./plugins/superpowers"
     },
     {
@@ -94,7 +81,6 @@
     {
       "name": "essentials",
       "description": "Always-on baseline \u2014 session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills",
-      "version": "0.1.0",
       "source": "./plugins/essentials"
     }
   ]
