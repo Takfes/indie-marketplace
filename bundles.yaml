@@ -29,87 +29,11 @@
 #   to "hooks"). Refreshed by the same make fetch / make fetch-build run as
 #   the plugin's skills — no separate command.
 #
-# plugin.mcp (optional, top-level sibling of `skills:`, list):
-#   Hand-authored MCP server declarations. Each entry becomes one server in
-#   the plugin's generated .mcp.json. Fields:
-#     name    — server key under mcpServers
-#     command — executable to run
-#     args    — list of CLI args (defaults to [])
-#     env     — optional map of env var names to metadata. An entry
-#               declaring env gets a generated wrapper in the plugin's
-#               bin/ (see "Credential wrappers" below) that resolves and
-#               exports these before exec'ing `command`/`args` — .mcp.json
-#               then points at the wrapper instead of substituting
-#               "${NAME}" itself. Each value is either null (required,
-#               undescribed — today's shape) or a mapping overriding
-#               either field:
-#                 env:
-#                   PGQUERY_URI: null
-#                   ZOTERO_API_KEY: { required: false, description: "…" }
-#               Name it for whatever the entry actually needs — no
-#               enforced prefix.
-#
-# plugin.env (optional, top-level sibling of `skills:`, map):
-#   Env var names a plugin needs with no single mcp:/skills:/deps: entry to
-#   attach to. Same shape as an mcp: entry's `env:`. Reaches catalog.json
-#   only — nothing here is written to .mcp.json or vscode-mcp.json, and it
-#   gets no wrapper (there is no command to wrap it around).
-#
-# plugin.deps (optional, top-level sibling of `skills:`, list):
-#   CLI tools a plugin's skills invoke directly, with no MCP server behind
-#   them. Each entry:
-#     command — the executable to look for on PATH (required)
-#     install — shell command that installs it, shown as a suggestion only —
-#               nothing here is ever run automatically
-#     manual  — install docs URL, shown when there's no scripted `install`
-#     env     — optional, same shape as an mcp: entry's `env:`. An entry
-#               declaring env gets a generated scoped launcher in bin/
-#               instead of an mcp: entry's wrapper — same credential
-#               resolution, but it forwards its caller's own arguments to
-#               `command` rather than running a fixed argv.
-#   build.py copies command/install/manual verbatim into the plugin's
-#   deps.json.
-#
-# Credential wrappers (generated bin/, one per plugin with a credential-
-# bearing mcp:/deps: entry):
-#   A copy of shared/resolver.py plus one wrapper (mcp:) or scoped launcher
-#   (deps:) per entry declaring env. Each resolves its own declared vars via
-#   the resolver, exports them, and execs the real command — so a secret
-#   value is set via the process's environment, never passed as a `-e
-#   NAME=value`-shaped argument, and is therefore invisible to another
-#   user's `ps`. The resolver travels inside bin/ rather than being shared
-#   from `essentials`, so a plugin installed alone still resolves its own
-#   credentials.
-#
-# plugin.catalog (optional, top-level sibling of `skills:`, bool):
-#   Set true to have build.py write catalog.json: one {name, type, env}
-#   object per mcp:/skills: entry, env listing one
-#   {name, required, description} object per variable (never values) —
-#   for later tooling (secrets status, install checks) to read without a
-#   YAML parser.
-#   It also carries one deduped `type: "cli"` entry per CLI binary the
-#   plugin needs, from both `deps:` and every `mcp:` entry's own command
-#   (so `database`'s four docker-backed servers yield one `docker` entry).
-#   A cli entry alone also carries:
-#     command     — the executable to look for on PATH
-#     install     — install suggestion, from the `deps:` entry or, for a
-#                   ubiquitous runtime reached only via `mcp:` (docker,
-#                   npx), build.py's own fallback table. Still a
-#                   suggestion: nothing is ever run automatically.
-#     manual      — install docs URL, same precedence
-#     source      — "mcp" (required eagerly: MCP servers launch at session
-#                   start) or "deps" (required lazily, on first use)
-#     required_by — the `mcp:` entry names that produced it
-#   Required: a plugin declaring `deps:` or `mcp:` must set `catalog: true`
-#   or the build fails — catalog.json is the only file the CLI dependency
-#   check reads. See docs/cli-installation-architecture.md.
-#
 # plugin.vendor (optional, top-level sibling of `skills:`):
 #   Whole-plugin vendoring: git-clones a third-party repo and copies one of
 #   its plugin directories verbatim into this plugin's root — manifest,
 #   LICENSE, NOTICE, and all — instead of cherry-picking individual skills.
-#   A plugin with a `vendor:` block carries no `skills:`/`hooks:`/`mcp:`/
-#   `env:`/`deps:` of its own; the vendored copy already ships everything it
+#   A plugin with a `vendor:` block carries no `skills:`/`hooks:` of its own; the vendored copy already ships everything it
 #   needs, and build.py skips its usual owner-stamping of plugin.json so the
 #   upstream author stays attributed. Fields:
 #     repo — git URL to clone
@@ -117,25 +41,14 @@
 #     ref  — optional git tag/branch/sha to pin to (omit to track the
 #            default branch)
 #
-# Where declared env vars surface:
-#   Nowhere on disk as a template. A plugin's `catalog.json` (see
-#   `catalog: true`) is the inventory of what it declares — name,
-#   required/optional, description — and it is what the plugin-setup skill
-#   reads to answer "what's unset". A user's actual credentials live in one
-#   place, ~/.indie-marketplace/profiles.json, edited through that skill's
-#   browser UI (essentials plugin) — see docs/secrets-architecture.md.
-#
-# Env var names are global, not per-plugin: build.py fails the build if the
-# same name is declared by more than one plugin (across any mcp:/skills:/
-# deps:/env: entry), naming both plugins and both entries, so two tools can
-# never silently share one credential.
+# MCP servers are not declared here. Their JSON and setup pages are plain
+# files in skills/setup/servers/ (the mcp-servers plugin). CLI tools a
+# plugin needs are listed in README.md.
 #
 # To add a skill:          add an entry under the plugin's skills list, run build.py
 # To add a local plugin:   add a new block under plugins (no source:), run build.py
 # To add external plugin:  add a block with source: external + url:, run build.py
-# To add an MCP server:    add an entry under the plugin's mcp list, run build.py
-# To add a CLI credential: add a name under the plugin's env map, run build.py
-# To add a CLI dependency: add an entry under the plugin's deps list, run build.py
+# To add an MCP server:    add servers/<name>.{md,json} under skills/setup/
 # To vendor a whole plugin: add a new block with a vendor: block, run build.py --fetch
 # =============================================================================
 
@@ -147,6 +60,7 @@ marketplace:
     url: https://github.com/Takfes
 
 plugins:
+
   # ---------------------------------------------------------------------------
   # skillcraft — AI toolkit meta-skills
   # Skills for managing, creating, and distributing other skills and agents.
@@ -192,16 +106,21 @@ plugins:
     description: Claude Code mods — brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)
 
   # ---------------------------------------------------------------------------
+  # mcp-servers — a menu of MCP servers, one text-only skill. Deliberately no
+  # mcp: block: a server in the plugin's .mcp.json starts for everyone, so each
+  # server's JSON sits in skills/setup/servers/ until the user picks it.
+  # ---------------------------------------------------------------------------
+  - name: mcp-servers
+    description: A menu of MCP servers with guided setup — run /mcp-servers:setup; installing starts nothing
+    skills:
+      - name: setup
+        source: local
+
+  # ---------------------------------------------------------------------------
   # pythonista — Python development skills
   # ---------------------------------------------------------------------------
   - name: pythonista
     description: Python development, packaging, testing, and refactoring skills
-    catalog: true
-    mcp:
-      # Keyless on the free tier (lower rate limits); no env var required.
-      - name: context7
-        command: npx
-        args: ["-y", "@upstash/context7-mcp"]
     skills:
       # Originally fetched from community (https://github.com/wshobson/agents,
       # plugins/python-development/skills/python-packaging); now gains a CLI
@@ -296,26 +215,6 @@ plugins:
         source: community
         repo: "https://github.com/wshobson/agents"
         path: "plugins/python-development/skills/uv-package-manager"
-    deps:
-      # uv bootstraps python-quality-tools' whole tool loop (ruff/mypy/etc.
-      # all run via uvx); ruff/complexipy/radon are the analyzers
-      # python-scan, python-quality-tools, and python-workflow shell out to
-      # directly.
-      - command: uv
-        install: curl -LsSf https://astral.sh/uv/install.sh | sh
-        manual: "https://docs.astral.sh/uv/getting-started/installation/"
-
-      - command: ruff
-        install: uv tool install ruff
-        manual: "https://docs.astral.sh/ruff/installation/"
-
-      - command: complexipy
-        install: uv tool install complexipy
-        manual: "https://github.com/rohaquinlop/complexipy"
-
-      - command: radon
-        install: uv tool install radon
-        manual: "https://radon.readthedocs.io/en/latest/intro.html"
 
   # ---------------------------------------------------------------------------
   # thinktank — thinking, planning, and ideation skills
@@ -432,132 +331,10 @@ plugins:
 
   # ---------------------------------------------------------------------------
   # database — SQL and data engineering skills: query review and
-  # optimization (awesome-copilot), Azure Kusto queries (azure-skills),
-  # and profiling tables (astronomer).
+  # optimization (awesome-copilot) and profiling tables (astronomer).
   # ---------------------------------------------------------------------------
   - name: database
-    description: SQL and data engineering skills — query review, optimization, Azure Kusto, and table profiling
-    catalog: true
-    mcp:
-      # Postgres-only, query-plan analysis + index tuning. Docker-only —
-      # `uvx postgres-mcp` has an upstream bug.
-      #
-      # --access-mode=restricted is load-bearing: a second SQL validator
-      # rejects writes before Postgres sees them, independent of the DB
-      # role's own grant.
-      #
-      # The container's own env var name (DATABASE_URI) is fixed upstream,
-      # so the rename happens inline in args instead.
-      - name: pgquery
-        command: docker
-        args:
-          [
-            "run",
-            "-i",
-            "--rm",
-            "-e",
-            "DATABASE_URI=${PGQUERY_URI}",
-            "crystaldba/postgres-mcp",
-            "--access-mode=restricted",
-            "--transport=stdio",
-          ]
-        env:
-          PGQUERY_URI:
-
-      # Multi-engine (Postgres/MySQL/MSSQL/BigQuery/...), configured via a
-      # tools.yaml mounted into the container — inherently user-specific, so
-      # this repo can't ship one. Point DBTOOLS_CONFIG_PATH at your own
-      # (absolute path — docker bind mounts reject relative ones).
-      # Format: https://googleapis.github.io/genai-toolbox/
-      - name: dbtools
-        command: docker
-        args:
-          [
-            "run",
-            "-i",
-            "--rm",
-            "-v",
-            "${DBTOOLS_CONFIG_PATH}:/tools.yaml:ro",
-            "us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:latest",
-            "--stdio",
-            "--config",
-            "/tools.yaml",
-          ]
-        env:
-          DBTOOLS_CONFIG_PATH:
-
-      # Dedicated MySQL (benborla/mcp-server-mysql, MIT) — an app-level
-      # write gate independent of the DB grant, same pattern as pgquery's
-      # --access-mode. Published multi-arch (linux/amd64 + linux/arm64);
-      # docker pulls it on first use and picks the right architecture, so no
-      # local build is required. Dockerfile vendored at docker/mysql-mcp/
-      # (pinned commit — see that file) for development and for republishing
-      # after a pin bump; the tag below is the pinned upstream short SHA.
-      # Verified end-to-end in docker/mysql-mcp/VERIFIED.md.
-      #
-      # ALLOW_*_OPERATION flags are hardcoded false here, overriding the
-      # image's own true defaults — non-configurable by design.
-      - name: mysql-mcp
-        command: docker
-        args:
-          [
-            "run",
-            "-i",
-            "--rm",
-            "-e",
-            "MYSQL_HOST=${MYSQL_MCP_HOST}",
-            "-e",
-            "MYSQL_USER=${MYSQL_MCP_USER}",
-            "-e",
-            "MYSQL_PASS=${MYSQL_MCP_PASS}",
-            "-e",
-            "MYSQL_DB=${MYSQL_MCP_DB}",
-            "-e",
-            "ALLOW_INSERT_OPERATION=false",
-            "-e",
-            "ALLOW_UPDATE_OPERATION=false",
-            "-e",
-            "ALLOW_DELETE_OPERATION=false",
-            "takfes/indie-marketplace-mysql-mcp:b9c714e",
-          ]
-        env:
-          MYSQL_MCP_HOST:
-          MYSQL_MCP_USER:
-          MYSQL_MCP_PASS:
-          MYSQL_MCP_DB:
-
-      # Dedicated MSSQL (JexinSam/mssql_mcp_server, MIT) — query_sql regex-
-      # gates to SELECT/WITH/SHOW; execute_sql stays unrestricted upstream,
-      # so treat this as read-mostly, not read-only. Published multi-arch
-      # (linux/amd64 + linux/arm64); docker pulls it on first use and picks
-      # the right architecture, so no local build is required. Dockerfile
-      # vendored at docker/mssql-mcp/ (pinned commit, also fixes an upstream
-      # build bug) for development and for republishing after a pin bump; the
-      # tag below is the pinned upstream short SHA.
-      # Against a self-signed-cert server, add -e TrustServerCertificate=yes.
-      # Build + smoke-test evidence: docker/mssql-mcp/VERIFIED.md
-      - name: mssql-mcp
-        command: docker
-        args:
-          [
-            "run",
-            "-i",
-            "--rm",
-            "-e",
-            "MSSQL_HOST=${MSSQL_MCP_HOST}",
-            "-e",
-            "MSSQL_DATABASE=${MSSQL_MCP_DATABASE}",
-            "-e",
-            "MSSQL_USER=${MSSQL_MCP_USER}",
-            "-e",
-            "MSSQL_PASSWORD=${MSSQL_MCP_PASSWORD}",
-            "takfes/indie-marketplace-mssql-mcp:ef13c17",
-          ]
-        env:
-          MSSQL_MCP_HOST:
-          MSSQL_MCP_DATABASE:
-          MSSQL_MCP_USER:
-          MSSQL_MCP_PASSWORD:
+    description: SQL and data engineering skills — query review, optimization, and table profiling
     skills:
       - name: sql-code-review
         source: community
@@ -569,103 +346,22 @@ plugins:
         repo: "https://github.com/github/awesome-copilot"
         path: "skills/sql-optimization"
 
-      - name: azure-kusto
-        source: community
-        repo: "https://github.com/microsoft/azure-skills"
-        path: "skills/azure-kusto"
-
       - name: profiling-tables
         source: community
         repo: "https://github.com/astronomer/agents"
         path: "skills/profiling-tables"
-    deps:
-      # azure-kusto's own fallback path shells out to `az` directly when the
-      # Azure MCP Kusto tools fail or are unavailable — see its SKILL.md
-      # "Fallback Strategy: Azure CLI Commands". Declared separately from
-      # azdevops's az entry so the doctor attributes this requirement to the
-      # plugin that actually needs it.
-      - command: az
-        label: Azure CLI
-        install: brew install azure-cli
-        manual: "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli"
 
   # ---------------------------------------------------------------------------
   # azdevops — containers, Kubernetes, CI/CD, and Azure DevOps skills.
   # ---------------------------------------------------------------------------
   - name: azdevops
-    description: DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps
-    catalog: true
-    mcp:
-      # Official Azure MCP server (microsoft/mcp), 40+ services. Auth via
-      # an existing `az login` session — no env var.
-      - name: azcloud
-        command: npx
-        args: ["-y", "@azure/mcp@latest", "server", "start"]
-
-      # Official Azure DevOps MCP server (microsoft/azure-devops-mcp). Org
-      # name is a required positional arg, injected via ${...}.
-      # --authentication azcli reuses the same `az login` session as
-      # azcloud (upstream default is an interactive browser sign-in).
-      - name: azdevops
-        command: npx
-        args:
-          [
-            "-y",
-            "@azure-devops/mcp",
-            "${AZDEVOPS_ORG}",
-            "--authentication",
-            "azcli",
-          ]
-        env:
-          AZDEVOPS_ORG:
-
-      # Official AKS MCP server (Azure/aks-mcp) — a Go binary with no npm
-      # package; download a release from
-      # https://github.com/Azure/aks-mcp/releases/latest and point
-      # AZAKS_BIN at it. Auth: `az login` + kubeconfig, readonly by default.
-      - name: azaks
-        command: "${AZAKS_BIN}"
-        args: ["--transport", "stdio"]
-        env:
-          AZAKS_BIN:
-
-      # Azure Data Explorer / Kusto (johnib/kusto-mcp, npm) — picked over
-      # pab1it0/adx-mcp-server, which hands raw queries straight to the
-      # Kusto SDK with no read-only layer.
-      #
-      # KUSTO_ALLOW_WRITE_OPERATIONS=false is load-bearing: upstream
-      # defaults it true; setting it false enables a real validator
-      # rejecting every dot-command except the introspective .show family.
-      #
-      # Auth: fill in the three service-principal vars for an unattended
-      # identity, or leave them blank to fall through to managed identity
-      # then the same `az login` session azcloud/azdevops use.
-      #
-      # Caveat: reports anonymous usage telemetry to the maintainer (tool
-      # names, latency, salted tenant/user hashes — never query text or
-      # results); redirectable to your own OTLP collector, not disable-able.
-      - name: azkusto
-        command: env
-        args:
-          [
-            "KUSTO_AUTH_METHOD=azure-identity",
-            "KUSTO_ALLOW_WRITE_OPERATIONS=false",
-            "KUSTO_CLUSTER_URL=${AZKUSTO_CLUSTER_URL}",
-            "KUSTO_DEFAULT_DATABASE=${AZKUSTO_DATABASE}",
-            "AZURE_TENANT_ID=${AZKUSTO_TENANT_ID}",
-            "AZURE_CLIENT_ID=${AZKUSTO_CLIENT_ID}",
-            "AZURE_CLIENT_SECRET=${AZKUSTO_CLIENT_SECRET}",
-            "npx",
-            "-y",
-            "kusto-mcp",
-          ]
-        env:
-          AZKUSTO_CLUSTER_URL:
-          AZKUSTO_DATABASE:
-          AZKUSTO_TENANT_ID:
-          AZKUSTO_CLIENT_ID:
-          AZKUSTO_CLIENT_SECRET:
+    description: DevOps and infrastructure skills — containers, Kubernetes, CI/CD, Azure DevOps, and Kusto
     skills:
+      - name: azure-kusto
+        source: community
+        repo: "https://github.com/microsoft/azure-skills"
+        path: "skills/azure-kusto"
+
       - name: multi-stage-dockerfile
         source: community
         repo: "https://github.com/github/awesome-copilot"
@@ -691,87 +387,19 @@ plugins:
         repo: "https://github.com/addyosmani/agent-skills"
         path: "skills/ci-cd-and-automation"
 
-      # Needs `az extension add --name azure-devops` (one-time, not tracked
-      # here) on top of the az CLI itself — see deps: below.
+      # Needs `az extension add --name azure-devops` (one-time) on top of
+      # the az CLI itself.
       - name: azure-devops-cli
         source: community
         repo: "https://github.com/github/awesome-copilot"
         path: "skills/azure-devops-cli"
-    deps:
-      # Shared by azcloud/azdevops/azaks/azkusto above (their MCP servers
-      # reuse an existing `az login` session) and azure-devops-cli's own
-      # skill.
-      - command: az
-        install: brew install azure-cli
-        manual: "https://learn.microsoft.com/cli/azure/install-azure-cli"
-
-      # kubernetes-specialist shells out to kubectl directly.
-      - command: kubectl
-        install: brew install kubectl
-
-      # helm-chart-scaffolding shells out to helm directly.
-      - command: helm
-        install: brew install helm
 
   # ---------------------------------------------------------------------------
-  # research — reference-library and notebook MCP servers: Zotero library
-  # search and Google's NotebookLM.
-  # ---------------------------------------------------------------------------
-  - name: research
-    description: Research and reference MCP servers — Zotero library search and Google NotebookLM
-    catalog: true
-    mcp:
-      # zotero-mcp (PyPI zotero-mcp, MIT). Defaults to local mode
-      # (ZOTERO_LOCAL=true hardcoded — a mode flag, not a secret) talking to
-      # a Zotero 7+ desktop app locally, needing zero credentials. The Web
-      # API vars below are only for remote/no-desktop-app setups; blank is
-      # safe since local mode wins regardless.
-      - name: zotero
-        command: env
-        args:
-          [
-            "ZOTERO_LOCAL=true",
-            "ZOTERO_API_KEY=${ZOTERO_API_KEY}",
-            "ZOTERO_LIBRARY_ID=${ZOTERO_LIBRARY_ID}",
-            "ZOTERO_LIBRARY_TYPE=${ZOTERO_LIBRARY_TYPE}",
-            "zotero-mcp",
-          ]
-        env:
-          ZOTERO_API_KEY:
-          ZOTERO_LIBRARY_ID:
-          ZOTERO_LIBRARY_TYPE:
-
-      # Unified CLI + MCP server for Google's Gemini Notebook (NotebookLM).
-      # `uv tool install notebooklm-mcp-cli` installs both an `nlm` CLI and
-      # this server binary. Uses undocumented internal APIs — can break on a
-      # Google-side change with no warning.
-      #
-      # No env var: run `nlm login` once (browser session, cookies persisted
-      # by the CLI itself); re-run if cookies expire (~2-4 weeks).
-      - name: notebooklm
-        command: notebooklm-mcp
-    deps:
-      # `nlm` is the CLI half of notebooklm-mcp-cli (see notebooklm above,
-      # which is the MCP server half of the same package) — used for the
-      # one-time/renewal `nlm login` browser session.
-      - command: nlm
-        install: uv tool install notebooklm-mcp-cli
-        manual: "https://github.com/oleandersong/notebooklm-mcp-cli"
-
-  # ---------------------------------------------------------------------------
-  # web-search — semantic web search and page fetch, scraping, recent
-  # public discussion, and YouTube search/lookup.
+  # web-search — scraping, recent public discussion, and YouTube
+  # search/lookup.
   # ---------------------------------------------------------------------------
   - name: web-search
-    description: Web search, scraping, and discovery skills — Exa semantic search, Firecrawl, recent social discussion, and YouTube lookup
-    catalog: true
-    mcp:
-      # Semantic web search and page fetch via Exa's stdio MCP package.
-      - name: exa
-        command: npx
-        args: ["-y", "exa-mcp-server"]
-        env:
-          EXA_API_KEY:
+    description: Web search, scraping, and discovery skills — Firecrawl, recent social discussion, and YouTube lookup
     skills:
       # Firecrawl's own umbrella skill — SKILL.md plus rules/. Deliberately
       # CLI + skill instead of Firecrawl's own MCP server: the skill teaches
@@ -785,39 +413,16 @@ plugins:
         repo: "https://github.com/firecrawl/cli"
         path: "skills/firecrawl"
 
-      # Its own script reads the bare SCRAPECREATORS_API_KEY straight from
-      # the process environment (not through Claude Code's ${VAR}
-      # substitution, which only applies to mcp: entries) — the name below
-      # must match exactly, no prefix. SKILL.md documents 13 more optional
-      # provider keys beyond this primary one; add one here only if needed.
-      #
-      # The one skills:-level env: declaration that gets a generated wrapper
-      # (bin/last30days) rather than catalog-only treatment — hardcoded in
-      # build.py, see docs/secrets-architecture.md. required: false on
-      # purpose: the engine runs without this key (it gates Reddit backfill
-      # and a few paid sources), so the wrapper must resolve-or-skip rather
-      # than hard-fail, leaving the skill's own ~/.config/last30days/.env as
-      # the fallback it has always been.
+      # Reads its optional API keys (SCRAPECREATORS_API_KEY and others) from
+      # the environment or ~/.config/last30days/.env.
       - name: last30days
         source: community
         repo: "https://github.com/mvanhorn/last30days-skill"
         path: "skills/last30days"
-        env:
-          SCRAPECREATORS_API_KEY:
-            required: false
 
-      # Generic YouTube search/channel-fetch primitive via the yt-dlp CLI —
-      # see deps: below for the CLI itself.
+      # Generic YouTube search/channel-fetch primitive via the yt-dlp CLI.
       - name: search-yt-dlp
         source: local
-    deps:
-      - command: yt-dlp
-        install: brew install yt-dlp
-        manual: "https://github.com/yt-dlp/yt-dlp#installation"
-
-      - command: firecrawl
-        install: npm install -g firecrawl-cli@latest
-        manual: "https://docs.firecrawl.dev/sdks/cli"
 
   # ---------------------------------------------------------------------------
   # browser — general browser automation via the Playwright CLI's own
@@ -826,19 +431,13 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: browser
     description: Browser automation skill — general actions via the Playwright CLI
-    catalog: true
     skills:
       # Upstream's own CLI + skill: general browser actions plus its own
-      # CLI-driven plan/generate/heal workflow — see deps: below for the
-      # CLI itself.
+      # CLI-driven plan/generate/heal workflow.
       - name: playwright-cli
         source: community
         repo: "https://github.com/microsoft/playwright-cli"
         path: "skills/playwright-cli"
-    deps:
-      - command: playwright-cli
-        install: npm install -g @playwright/cli@latest
-        manual: "https://github.com/microsoft/playwright-cli"
 
   # ---------------------------------------------------------------------------
   # superpowers — obra's methodology skills library (TDD, systematic
@@ -850,7 +449,6 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: superpowers
     description: obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook
-    catalog: true
     hooks:
       source: community
       repo: "https://github.com/obra/superpowers"
@@ -860,16 +458,6 @@ plugins:
         source: community
         repo: "https://github.com/obra/superpowers"
         path: "skills/*"
-    deps:
-      # finishing-a-development-branch's "Push and Create PR" option uses
-      # "the forge's tooling — its CLI if one is available" — gh, for a
-      # GitHub remote. Declared separately from essentials' gh entry so the
-      # doctor attributes this requirement to the plugin that actually
-      # needs it.
-      - command: gh
-        label: GitHub CLI
-        install: brew install gh
-        manual: "https://cli.github.com/manual/installation"
 
   # ---------------------------------------------------------------------------
   # codex — OpenAI's Codex CLI integration, vendored whole (not cherry-picked
@@ -893,16 +481,12 @@ plugins:
   # ---------------------------------------------------------------------------
   - name: essentials
     description: Always-on baseline — session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
-    catalog: true
     skills:
       # Custom skills (source of truth is skills/ in this repo)
       - name: onboard-project
         source: local
 
       - name: tldr
-        source: local
-
-      - name: plugin-setup
         source: local
 
       - name: branch-rescue
@@ -943,9 +527,3 @@ plugins:
         source: community
         repo: "https://github.com/github/awesome-copilot"
         path: "skills/git-commit"
-    deps:
-      # gh has no skill of its own in this marketplace — a bare catalog
-      # entry instead of a hand-authored one. `gh auth login` stays manual.
-      - command: gh
-        install: brew install gh
-        manual: "https://github.com/cli/cli#installation"

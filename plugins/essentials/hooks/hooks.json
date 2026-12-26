@@ -1,23 +1,6 @@
 {
-  "description": "Session lifecycle hooks: sound alerts, plus startup nudges for partially configured credentials and missing CLI tools",
+  "description": "Sound alerts when Claude Code finishes or waits for permission",
   "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/secrets-startup-check.py\"",
-            "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/cli-startup-check.py\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "matcher": "*",

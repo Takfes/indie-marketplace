@@ -1,0 +1,4 @@
+{
+  "command": "npx",
+  "args": ["-y", "@azure-devops/mcp", "${AZDEVOPS_ORG}", "--authentication", "azcli"]
+}

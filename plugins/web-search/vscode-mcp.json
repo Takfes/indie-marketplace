@@ -1,9 +1,0 @@
-{
-  "servers": {
-    "exa": {
-      "type": "stdio",
-      "command": "${CLAUDE_PLUGIN_ROOT}/bin/exa",
-      "args": []
-    }
-  }
-}

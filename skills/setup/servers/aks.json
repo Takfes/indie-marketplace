@@ -1,0 +1,1 @@
+{ "command": "aks-mcp", "args": ["--transport", "stdio"] }

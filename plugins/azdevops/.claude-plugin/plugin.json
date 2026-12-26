@@ -1,6 +1,6 @@
 {
   "name": "azdevops",
-  "description": "DevOps and infrastructure skills \u2014 containers, Kubernetes, CI/CD, and Azure DevOps",
+  "description": "DevOps and infrastructure skills \u2014 containers, Kubernetes, CI/CD, Azure DevOps, and Kusto",
   "author": {
     "name": "Takis Fessas",
     "url": "https://github.com/Takfes"
