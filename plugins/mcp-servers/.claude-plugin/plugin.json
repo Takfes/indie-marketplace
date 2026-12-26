@@ -1,0 +1,8 @@
+{
+  "name": "mcp-servers",
+  "description": "A menu of MCP servers with guided setup \u2014 run /mcp-servers:setup; installing starts nothing",
+  "author": {
+    "name": "Takis Fessas",
+    "url": "https://github.com/Takfes"
+  }
+}

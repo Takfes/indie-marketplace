@@ -1,0 +1,12 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "@bytebase/dbhub@latest",
+    "--transport",
+    "stdio",
+    "--config",
+    "${HOME}/.config/dbhub/dbhub.toml"
+  ],
+  "env": { "DBHUB_DSN": "${DBHUB_DSN}" }
+}

@@ -1,0 +1,16 @@
+# Read-only, results capped at 1000 rows. The connection string comes from DBHUB_DSN.
+# Several databases or other policies: https://dbhub.ai/docs/config/toml
+
+[[sources]]
+id = "default"
+dsn = "${DBHUB_DSN}"
+
+[[tools]]
+name = "execute_sql"
+source = "default"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "default"

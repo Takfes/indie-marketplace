@@ -28,6 +28,7 @@ Available plugins:
 | `essentials` | `/plugin install essentials@indie-marketplace` |
 | `skillcraft` | `/plugin install skillcraft@indie-marketplace` |
 | `mods` | `/plugin install mods@indie-marketplace` |
+| `mcp-servers` | `/plugin install mcp-servers@indie-marketplace` |
 | `pythonista` | `/plugin install pythonista@indie-marketplace` |
 | `thinktank` | `/plugin install thinktank@indie-marketplace` |
 | `mattpocock` | `/plugin install mattpocock@indie-marketplace` |
@@ -75,6 +76,7 @@ copilot plugin install skillcraft@indie-marketplace
 - [essentials](#plugin-essentials) — always-on baseline: session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
 - [skillcraft](#plugin-skillcraft) — meta-skills for managing, creating, and distributing skills and agents
 - [mods](#plugin-mods) — Claude Code mods: hooks that change Claude Code's own behaviour (brain-dump)
+- [mcp-servers](#plugin-mcp-servers) — a menu of MCP servers with guided setup
 - [pythonista](#plugin-pythonista) — Python development, packaging, testing, and refactoring skills
 - [thinktank](#plugin-thinktank) — thinking, planning, and ideation skills
 - [mattpocock](#plugin-mattpocock) — Matt Pocock's engineering skills — spec-driven development, TDD, code review, architecture
@@ -137,6 +139,18 @@ One hooks module (`plugins/mods/hooks/register.ts`) loads every mod from its own
 | Mod | Source | Description |
 |---|---|---|
 | `brain-dump` | local | Catches typed prompts of 120+ words, asks up to 3 clarifying questions, and rewrites them into Task / Why / Guardrails / Done looks like; `raw:` or Esc sends as typed |
+
+</details>
+
+<a id="plugin-mcp-servers"></a>
+<details>
+<summary><strong>mcp-servers</strong> — a menu of MCP servers with guided setup; installing it starts nothing</summary>
+
+Run `/mcp-servers:setup` to see the menu and add the servers you want.
+
+| Skill | Source | Description |
+|---|---|---|
+| `setup` | local | Lists available and installed servers, and guides adding one: Exa, context7, Azure, Azure DevOps, AKS, DBHub, Zotero, NotebookLM |
 
 </details>
 
