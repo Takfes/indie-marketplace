@@ -192,6 +192,17 @@ plugins:
     description: Claude Code mods — brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)
 
   # ---------------------------------------------------------------------------
+  # mcp-servers — a menu of MCP servers, one text-only skill. Deliberately no
+  # mcp: block: a server in the plugin's .mcp.json starts for everyone, so each
+  # server's JSON sits in skills/setup/servers/ until the user picks it.
+  # ---------------------------------------------------------------------------
+  - name: mcp-servers
+    description: A menu of MCP servers with guided setup — run /mcp-servers:setup; installing starts nothing
+    skills:
+      - name: setup
+        source: local
+
+  # ---------------------------------------------------------------------------
   # pythonista — Python development skills
   # ---------------------------------------------------------------------------
   - name: pythonista

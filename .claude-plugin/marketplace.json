@@ -18,6 +18,11 @@
       "source": "./plugins/mods"
     },
     {
+      "name": "mcp-servers",
+      "description": "A menu of MCP servers with guided setup \u2014 run /mcp-servers:setup; installing starts nothing",
+      "source": "./plugins/mcp-servers"
+    },
+    {
       "name": "pythonista",
       "description": "Python development, packaging, testing, and refactoring skills",
       "source": "./plugins/pythonista"
