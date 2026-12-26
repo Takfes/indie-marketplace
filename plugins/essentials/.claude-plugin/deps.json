@@ -1,7 +1,0 @@
-[
-  {
-    "command": "gh",
-    "install": "brew install gh",
-    "manual": "https://github.com/cli/cli#installation"
-  }
-]

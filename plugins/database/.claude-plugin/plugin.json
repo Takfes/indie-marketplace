@@ -1,6 +1,6 @@
 {
   "name": "database",
-  "description": "SQL and data engineering skills \u2014 query review, optimization, Azure Kusto, and table profiling",
+  "description": "SQL and data engineering skills \u2014 query review, optimization, and table profiling",
   "author": {
     "name": "Takis Fessas",
     "url": "https://github.com/Takfes"
