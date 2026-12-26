@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up, list, check or remove MCP servers from this marketplace's menu (Exa, context7, Azure, Azure DevOps, AKS, DBHub databases, Zotero, NotebookLM). Use when the user asks which MCP servers are available or installed, wants to add or connect one, or wants help when one of these fails to start.
+description: Set up, list, check or remove MCP servers from this marketplace's menu (Exa, context7, Azure, Azure DevOps, AKS, DBHub databases, pgquery for Postgres tuning, Zotero, NotebookLM). Use when the user asks which MCP servers are available or installed, wants to add or connect one, or wants help when one of these fails to start.
 ---
 
 # MCP server setup
@@ -16,7 +16,8 @@ Installing this plugin starts no server. Each one is added only when the user pi
 | `azure` | Azure services, including Kusto | Node, `az login` | none |
 | `azure-devops` | Boards, repos, pipelines | Node, `az login`, organisation name | none |
 | `aks` | Azure Kubernetes Service | `aks-mcp` binary, `az login` | none |
-| `dbhub` | Postgres, MySQL, SQL Server, SQLite and more | Node 22.5+ | connection string |
+| `dbhub` | Query Postgres, MySQL, SQL Server, SQLite and more | Node 22.5+ | connection string |
+| `pgquery` | Postgres tuning: query plans, index advice, health checks | uv | connection string |
 | `zotero` | Zotero library | uv, Zotero desktop or an API key | API key (web library only) |
 | `notebooklm` | NotebookLM notebooks | uv, a Google sign-in | none |
 

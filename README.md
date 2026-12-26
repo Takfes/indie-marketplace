@@ -8,7 +8,7 @@ Personal Claude Code skill marketplace. All plugins are defined in `bundles.yaml
 2. [What's Included — Plugins and Their Skills](#whats-included) — what each plugin contains
 3. [How It Works — Architecture and Build Pipeline](#how-it-works) — how `bundles.yaml` and `build.py` fit together
 4. [Maintaining the Marketplace](#maintaining) — how to add skills/plugins and test changes before pushing
-5. [Credentials and Secrets](#credentials-and-secrets) — where credentials live and how to configure them
+5. [MCP Servers and Secrets](#credentials-and-secrets) — adding servers and where their values live
 
 <a id="installing-plugins"></a>
 
@@ -36,7 +36,6 @@ Available plugins:
 | `frontend` | `/plugin install frontend@indie-marketplace` |
 | `database` | `/plugin install database@indie-marketplace` |
 | `azdevops` | `/plugin install azdevops@indie-marketplace` |
-| `research` | `/plugin install research@indie-marketplace` |
 | `web-search` | `/plugin install web-search@indie-marketplace` |
 | `browser` | `/plugin install browser@indie-marketplace` |
 | `superpowers` | `/plugin install superpowers@indie-marketplace` |
@@ -82,10 +81,9 @@ copilot plugin install skillcraft@indie-marketplace
 - [mattpocock](#plugin-mattpocock) — Matt Pocock's engineering skills — spec-driven development, TDD, code review, architecture
 - [officetools](#plugin-officetools) — create and edit Office documents — docx, pdf, pptx, and xlsx
 - [frontend](#plugin-frontend) — frontend design and UI craft skills — design, iterate, and critique frontend interfaces
-- [database](#plugin-database) — SQL and data engineering skills — query review, optimization, Azure Kusto, and table profiling
+- [database](#plugin-database) — SQL and data engineering skills — query review, optimization, and table profiling
 - [azdevops](#plugin-azdevops) — DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps
-- [research](#plugin-research) — research and reference MCP servers — Zotero library search and Google NotebookLM
-- [web-search](#plugin-web-search) — web search, scraping, and discovery skills — Exa semantic search, Firecrawl, recent social discussion, and YouTube lookup
+- [web-search](#plugin-web-search) — web search, scraping, and discovery skills — Firecrawl, recent social discussion, and YouTube lookup
 - [browser](#plugin-browser) — browser automation skill — general actions via the Playwright CLI
 - [superpowers](#plugin-superpowers) — obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook
 - [codex](#plugin-codex) — OpenAI's Codex CLI integration — review, rescue, and related commands (vendored from openai/codex-plugin-cc)
@@ -107,7 +105,7 @@ copilot plugin install skillcraft@indie-marketplace
 | `hooks/notify` | local | Stop hook — sound alert when Claude finishes responding |
 | `hooks/permission-alert` | local | Notification hook — sound alert when a permission prompt is waiting |
 
-**CLI dependencies** (`deps:`):
+**Requires these CLIs:**
 
 | CLI | Install |
 |---|---|
@@ -150,21 +148,13 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 
 | Skill | Source | Description |
 |---|---|---|
-| `setup` | local | Lists available and installed servers, and guides adding one: Exa, context7, Azure, Azure DevOps, AKS, DBHub, Zotero, NotebookLM |
+| `setup` | local | Lists available and installed servers, and guides adding one: Exa, context7, Azure, Azure DevOps, AKS, DBHub, pgquery, Zotero, NotebookLM |
 
 </details>
 
 <a id="plugin-pythonista"></a>
 <details>
 <summary><strong>pythonista</strong> — Python development, packaging, testing, and refactoring skills</summary>
-
-**MCP servers:**
-
-| Server | Credential(s) | Description |
-|---|---|---|
-| `context7` | none | Up-to-date, version-specific library documentation lookup |
-
-**Skills:**
 
 | Skill | Source | Description |
 |---|---|---|
@@ -175,6 +165,8 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 | `python-testing-patterns` | local | Write a pytest suite for finished Python code — coverage planning, disciplined mocking, and testing anti-patterns |
 | `python-workflow` | local | Orchestrate the pythonista pipeline via `critique` (read-only), `tidy` (safe-tier cleanup), or `ship-it` (cleanup + commit) recipes |
 | `uv-package-manager` | community | Manage dependencies, virtual environments, and workflows with uv |
+
+**Requires these CLIs:** `uv`, `ruff`, `complexipy`, `radon`
 
 </details>
 
@@ -248,25 +240,15 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 
 <a id="plugin-database"></a>
 <details>
-<summary><strong>database</strong> — SQL and data engineering skills — query review, optimization, Azure Kusto, and table profiling</summary>
-
-**MCP servers:**
-
-| Server | Credential(s) | Description |
-|---|---|---|
-| `pgquery` | `PGQUERY_URI` | Dedicated Postgres MCP server, read-only validator |
-| `dbtools` | `DBTOOLS_CONFIG_PATH` | Multi-engine SQL server (Postgres/MySQL/MSSQL/BigQuery/...) |
-| `mysql-mcp` | `MYSQL_MCP_HOST`/`USER`/`PASS`/`DB` | Dedicated MySQL server, app-level write gate |
-| `mssql-mcp` | `MSSQL_MCP_HOST`/`DATABASE`/`USER`/`PASSWORD` | Dedicated MSSQL server, read-mostly |
-
-**Skills:**
+<summary><strong>database</strong> — SQL and data engineering skills — query review, optimization, and table profiling</summary>
 
 | Skill | Source | Description |
 |---|---|---|
 | `sql-code-review` | community | Review SQL for security, maintainability, and anti-patterns across MySQL, PostgreSQL, SQL Server, Oracle |
 | `sql-optimization` | community | Tune SQL query performance — indexing strategies, execution plans, and batch operations |
-| `azure-kusto` | community | Query and analyze data in Azure Data Explorer (Kusto/ADX) using KQL |
 | `profiling-tables` | community | Deep-dive data profiling for a table — statistics, structure, and data quality |
+
+For a database connection, add `dbhub` with `/mcp-servers:setup`.
 
 </details>
 
@@ -274,19 +256,9 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 <details>
 <summary><strong>azdevops</strong> — DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps</summary>
 
-**MCP servers:**
-
-| Server | Credential(s) | Description |
-|---|---|---|
-| `azcloud` | none (`az login`) | Official Azure MCP server, 40+ services |
-| `azdevops` | `AZDEVOPS_ORG` | Official Azure DevOps MCP server |
-| `azaks` | `AZAKS_BIN` | Official AKS MCP server (downloaded binary) |
-| `azkusto` | `AZKUSTO_*` (5 vars) | Azure Data Explorer / Kusto, forced read-only |
-
-**Skills:**
-
 | Skill | Source | Description |
 |---|---|---|
+| `azure-kusto` | community | Query and analyze data in Azure Data Explorer (Kusto/ADX) using KQL |
 | `multi-stage-dockerfile` | community | Create optimized multi-stage Dockerfiles for any language or framework |
 | `devcontainer-setup` | community | Create devcontainers with Claude Code, language-specific tooling, and persistent volumes |
 | `helm-chart-scaffolding` | community | Design, organize, and manage Helm charts for templating Kubernetes applications |
@@ -294,46 +266,27 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 | `ci-cd-and-automation` | community | Set up CI/CD pipelines, quality gates, test runners, and deployment strategies |
 | `azure-devops-cli` | community | Azure DevOps CLI — repos, pipelines, builds, PRs, work items |
 
-**CLI dependencies** (`deps:`):
+**Requires these CLIs:**
 
 | CLI | Install |
 |---|---|
 | `az` | `brew install azure-cli` |
-
-</details>
-
-<a id="plugin-research"></a>
-<details>
-<summary><strong>research</strong> — research and reference MCP servers — Zotero library search and Google NotebookLM</summary>
-
-**MCP servers:**
-
-| Server | Credential(s) | Description |
-|---|---|---|
-| `zotero` | optional (local mode needs none) | Zotero library search and reference lookup |
-| `notebooklm` | none (`nlm login`) | CLI + MCP server for Google's Gemini Notebook (NotebookLM) |
+| `kubectl` | `brew install kubectl` |
+| `helm` | `brew install helm` |
 
 </details>
 
 <a id="plugin-web-search"></a>
 <details>
-<summary><strong>web-search</strong> — web search, scraping, and discovery skills — Exa semantic search, Firecrawl, recent social discussion, and YouTube lookup</summary>
+<summary><strong>web-search</strong> — web search, scraping, and discovery skills — Firecrawl, recent social discussion, and YouTube lookup</summary>
 
-**MCP servers:**
-
-| Server | Credential(s) | Description |
+| Skill | Source | Description |
 |---|---|---|
-| `exa` | `EXA_API_KEY` | Semantic web search and page fetch |
+| `firecrawl` | community | Firecrawl CLI for scraping and crawling |
+| `last30days` | community | Recent public discussion across social platforms |
+| `search-yt-dlp` | local | YouTube search/channel-fetch CLI primitive |
 
-**Skills:**
-
-| Skill | Source | Credential(s) | Description |
-|---|---|---|---|
-| `firecrawl` | community | none (`firecrawl login`) | Firecrawl CLI for scraping and crawling |
-| `last30days` | community | `SCRAPECREATORS_API_KEY` | Recent public discussion across social platforms |
-| `search-yt-dlp` | local | none | YouTube search/channel-fetch CLI primitive |
-
-**CLI dependencies** (`deps:`):
+**Requires these CLIs:**
 
 | CLI | Install |
 |---|---|
@@ -350,7 +303,7 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 |---|---|---|
 | `playwright-cli` | community | General browser actions via the Playwright CLI |
 
-**CLI dependencies** (`deps:`):
+**Requires these CLIs:**
 
 | CLI | Install |
 |---|---|
@@ -425,7 +378,7 @@ Every plugin and every skill in this marketplace is declared in `bundles.yaml`. 
 - `source: local` — the skill lives in `skills/<name>/` in this repo, and you own it
 - `source: community` — the skill is fetched at build time from a `repo:` (git URL) and `path:` (subdirectory inside that repo)
 
-A plugin can also declare `mcp:` (hand-authored MCP servers), `env:` (credentials for a CLI a skill drives, with no server behind it), `deps:` (CLI tools tracked for install-status reporting), and `catalog: true` (generates a machine-readable summary of a plugin's `mcp:`/`skills:`/`deps:` entries). See `bundles.yaml`'s own header comments for the full field-by-field reference — `pythonista`, `database`, `azdevops`, `research`, `web-search`, and `browser` declare `catalog: true` today (all but `browser` also declare `mcp:`), and `azdevops`, `web-search`, `browser`, and `essentials` declare `deps:`.
+See `bundles.yaml`'s own header comments for the full field-by-field reference. MCP servers are not declared there: they are plain files under `skills/setup/servers/`.
 
 Nothing outside `bundles.yaml` needs to be hand-edited to add, remove, or move a skill — `build.py` regenerates everything else from it.
 
@@ -437,9 +390,8 @@ Nothing outside `bundles.yaml` needs to be hand-edited to add, remove, or move a
 
 1. Copies each `local` skill from `skills/<name>/` into the plugin
 2. Clones the repo for each `community` skill, locates the skill directory inside it, and copies it into the plugin (writing a `SOURCE.md` alongside it with the repo, path, and fetch date for provenance)
-3. Writes `.mcp.json` and `vscode-mcp.json` from `mcp:`, `deps.json` from `deps:`, and `catalog.json` if `catalog: true`
-4. Regenerates the plugin's `plugin.json` manifest
-5. Regenerates the root `.claude-plugin/marketplace.json`, listing all plugins
+3. Regenerates the plugin's `plugin.json` manifest
+4. Regenerates the root `.claude-plugin/marketplace.json`, listing all plugins
 
 Run it via `make` (see [Maintaining the Marketplace](#maintaining)) rather than calling it directly.
 
@@ -467,7 +419,7 @@ For a `community` skill, `build.py` first looks for the skill at the exact `path
 
 A plugin's `vendor:` block is a different mechanism from `community` skills, and takes an entire third-party plugin wholesale instead of cherry-picking individual skills — see `superpowers` and `mattpocock` for the contrast: those curate a subset of skills from their upstream repos into a plugin of this repo's own, while `vendor:` clones a repo and copies one of its plugin directories in verbatim (its own `plugin.json`, `LICENSE`, `NOTICE`, and any other files) as one sealed unit, optionally pinned to a git tag/branch/sha.
 
-Because the vendored copy's own manifest is authoritative, `build.py` skips its usual owner-stamping of `plugin.json` and any skill/hooks/mcp/deps/catalog dispatch for that plugin — the upstream author stays attributed and the vendored files are free to be hand-edited afterward without being clobbered by the next build. `codex` (vendored from `openai/codex-plugin-cc`) is the first plugin built this way.
+Because the vendored copy's own manifest is authoritative, `build.py` skips its usual owner-stamping of `plugin.json` and any skill/hooks dispatch for that plugin — the upstream author stays attributed and the vendored files are free to be hand-edited afterward without being clobbered by the next build. `codex` (vendored from `openai/codex-plugin-cc`) is the first plugin built this way.
 
 <a id="maintaining"></a>
 
@@ -532,14 +484,6 @@ Before pushing, verify the build output and try the plugin locally:
 
 <a id="credentials-and-secrets"></a>
 
-## 5. Credentials and Secrets
+## 5. MCP Servers and Secrets
 
-Any plugin whose `mcp:`/`skills:`/`deps:` entries declare `env:` needs credentials to work — a Postgres connection string, an API key. Nothing is exported by hand and nothing is written into a project folder: every credential lives in one file, `~/.indie-marketplace/profiles.json` (mode `0600`), edited through a local browser UI, never through terminal prompts and never through a value passed to Claude.
-
-**Open the editor.** Ask Claude to open the secrets manager (the `plugin-setup` skill, bundled with the `essentials` plugin) — it starts a local server and hands you a `127.0.0.1` link with a one-time token. Claude relays that link and nothing else; every value you type is read by your own browser, never by the model.
-
-**Global vs. per-project.** Credentials are grouped into named **profiles**. `base` holds your defaults and applies everywhere. A project-specific profile (e.g. `client-a`) overrides only the variables that differ for it — a database URI, say — and inherits everything else from `base`. Bind a profile to a project directory once, and opening Claude Code inside that directory selects it automatically; no per-session typing required. Working outside a bound directory, or need to override one for a single session? `INDIE_PROFILE=client-a claude` — or add a shell function once, `cc() { INDIE_PROFILE="$1" claude; }`, and run `cc client-a`.
-
-At session start, Claude gets a quiet, value-blind nudge about any tool that's *partially* configured (some but not all of its required variables set) — never about one you haven't touched at all.
-
-Full design — store layout, resolution order, how the generated wrapper scripts keep secrets out of `argv`, and what was deliberately rejected — is documented in [`docs/secrets-architecture.md`](docs/secrets-architecture.md).
+No plugin here starts an MCP server on its own. Install `mcp-servers` and run `/mcp-servers:setup` to add the ones you want. Secrets are never stored in this repo: each server's JSON names a `${VAR}`, and you set its value in `~/.claude/settings.json` (all projects) or `.claude/settings.local.json` (one project).
