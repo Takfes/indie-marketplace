@@ -12,7 +12,7 @@ const MODEL = 'sonnet'
 /** Only prompts the person typed (at the terminal, or via a phone/web bridge) are shaped. */
 const HUMAN_ORIGINS = new Set(['composer', 'bridge'])
 
-export const register: Register = on => {
+export const registerBrainDump: Register = on => {
   on('prompt.submit', async ($, e, next) => {
     if (e.command || e.isMeta || !HUMAN_ORIGINS.has(e.origin.kind)) {
       return next(e)

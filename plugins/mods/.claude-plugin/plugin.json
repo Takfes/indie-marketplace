@@ -1,0 +1,9 @@
+{
+  "name": "mods",
+  "description": "Claude Code mods \u2014 brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)",
+  "version": "0.1.0",
+  "author": {
+    "name": "Takis Fessas",
+    "url": "https://github.com/Takfes"
+  }
+}

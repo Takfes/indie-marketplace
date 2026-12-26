@@ -27,6 +27,7 @@ Available plugins:
 |---|---|
 | `essentials` | `/plugin install essentials@indie-marketplace` |
 | `skillcraft` | `/plugin install skillcraft@indie-marketplace` |
+| `mods` | `/plugin install mods@indie-marketplace` |
 | `pythonista` | `/plugin install pythonista@indie-marketplace` |
 | `thinktank` | `/plugin install thinktank@indie-marketplace` |
 | `mattpocock` | `/plugin install mattpocock@indie-marketplace` |
@@ -62,6 +63,7 @@ copilot plugin install skillcraft@indie-marketplace
 
 - [essentials](#plugin-essentials) — always-on baseline: session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
 - [skillcraft](#plugin-skillcraft) — meta-skills for managing, creating, and distributing skills and agents
+- [mods](#plugin-mods) — Claude Code mods: hooks that change Claude Code's own behaviour (brain-dump)
 - [pythonista](#plugin-pythonista) — Python development, packaging, testing, and refactoring skills
 - [thinktank](#plugin-thinktank) — thinking, planning, and ideation skills
 - [mattpocock](#plugin-mattpocock) — Matt Pocock's engineering skills — spec-driven development, TDD, code review, architecture
@@ -108,9 +110,22 @@ copilot plugin install skillcraft@indie-marketplace
 |---|---|---|
 | `skill-bundler` | local | Package skills into distributable zip archives for sharing or backup |
 | `skill-downloader` | local | Sparse-checkout a specific skill folder from a GitHub repo |
+| `plugin-authoring` | local | Reference snapshot of Claude Code's built-in skill for writing mods (hooks modules) |
 | `skill-creator` | community | Create, edit, and evaluate new skills |
 | `find-skills` | community | Discover and install skills matching a described need |
 | `agent-development` | community | Guidance on building subagents for Claude Code |
+
+</details>
+
+<a id="plugin-mods"></a>
+<details>
+<summary><strong>mods</strong> — Claude Code mods — hooks that change Claude Code's own behaviour</summary>
+
+One hooks module (`plugins/mods/hooks/register.ts`) loads every mod from its own folder; see `plugins/mods/README.md` to add one.
+
+| Mod | Source | Description |
+|---|---|---|
+| `brain-dump` | local | Catches typed prompts of 120+ words, asks up to 3 clarifying questions, and rewrites them into Task / Why / Guardrails / Done looks like; `raw:` or Esc sends as typed |
 
 </details>
 

@@ -178,13 +178,14 @@ plugins:
         path: "plugins/plugin-dev/skills/agent-development"
 
   # ---------------------------------------------------------------------------
-  # brain-dump — Claude Code mod (hooks module), no skills
-  # Hand-authored: plugins/brain-dump/hooks/ (register.ts, shape.ts, tests) and
-  # README.md live in the plugin dir and are edited in place; build.py only
+  # mods — Claude Code mods (one hooks module), no skills
+  # Hand-authored: plugins/mods/hooks/register.ts loads each mod from its own
+  # plugins/mods/hooks/<mod-name>/ folder (a plugin names exactly one hooks
+  # module). Hooks and README.md are edited in place; build.py only
   # regenerates its plugin.json and marketplace entry.
   # ---------------------------------------------------------------------------
-  - name: brain-dump
-    description: Catches long voice brain dumps, asks a few clarifying questions, and rewrites them into Task / Why / Guardrails / Done looks like. Short prompts pass untouched; prefix raw to skip.
+  - name: mods
+    description: Claude Code mods — brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)
     version: "0.1.0"
 
   # ---------------------------------------------------------------------------
