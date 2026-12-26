@@ -173,6 +173,7 @@ One hooks module (`plugins/mods/hooks/register.ts`) loads every mod from its own
 | `clarity` | local | Untangle a sprawling conversation into a sequenced plan |
 | `devils-advocate` | local | Stress-test reasoning on significant ideas and decisions |
 | `plan-and-critique` | local | Brainstorm → draft → adversarial self-critique → revise cycle |
+| `work-shape` | local | Choose between a prompt, a loop and a graph for a task, and turn repeated mistakes into permanent fixes |
 | `llm-council` | community | Run a decision through a council of 5 AI advisors for a synthesized verdict |
 | `prd` | community | Generate Product Requirements Documents |
 | `claude-handoff` | community | Hand off a conversation to a fresh background agent |

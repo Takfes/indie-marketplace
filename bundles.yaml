@@ -338,6 +338,9 @@ plugins:
       - name: adversarial-review
         source: local
 
+      - name: work-shape
+        source: local
+
       # Community skills (git-cloned on make fetch / make fetch-build)
       - name: llm-council
         source: community
