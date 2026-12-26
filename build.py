@@ -190,6 +190,8 @@ def fetch_community_skill(skill: dict, plugin_dir: Path, fetch: bool) -> None:
               End path in "/*" (or use "*" alone) to fetch every skill
               directory found directly under it instead of a single skill —
               see fetch_community_skill_group.
+      notices — licence/notice files, relative to the repo root, to copy into
+              the skill folder (for upstreams that keep them outside `path`)
 
     No CLI tool dependency. No intermediate cache location. Files land exactly
     at plugins/<plugin>/<skill>/ — nothing in between.
@@ -247,6 +249,12 @@ def fetch_community_skill(skill: dict, plugin_dir: Path, fetch: bool) -> None:
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".git"),
             dirs_exist_ok=True,
         )
+
+        for notice in skill.get("notices", []):
+            if not (tmpdir / notice).is_file():
+                err(f"{name} — notice file '{notice}' not found in {repo}")
+                sys.exit(1)
+            shutil.copy2(tmpdir / notice, dest / Path(notice).name)
 
     (dest / "SOURCE.md").write_text(
         f"# Source\n\n"

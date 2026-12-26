@@ -38,6 +38,7 @@ Available plugins:
 | `azdevops` | `/plugin install azdevops@indie-marketplace` |
 | `web-search` | `/plugin install web-search@indie-marketplace` |
 | `browser` | `/plugin install browser@indie-marketplace` |
+| `film-studio` | `/plugin install film-studio@indie-marketplace` |
 | `superpowers` | `/plugin install superpowers@indie-marketplace` |
 | `codex` | `/plugin install codex@indie-marketplace` |
 
@@ -83,8 +84,9 @@ copilot plugin install skillcraft@indie-marketplace
 - [frontend](#plugin-frontend) — frontend design and UI craft skills — design, iterate, and critique frontend interfaces
 - [database](#plugin-database) — SQL and data engineering skills — query review, optimization, and table profiling
 - [azdevops](#plugin-azdevops) — DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps
-- [web-search](#plugin-web-search) — web search, scraping, and discovery skills — Firecrawl, recent social discussion, and YouTube lookup
+- [web-search](#plugin-web-search) — web search, scraping, and discovery skills — Firecrawl, recent social discussion, YouTube lookup, and video watching
 - [browser](#plugin-browser) — browser automation skill — general actions via the Playwright CLI
+- [film-studio](#plugin-film-studio) — video production skills — short films made entirely in code
 - [superpowers](#plugin-superpowers) — obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook
 - [codex](#plugin-codex) — OpenAI's Codex CLI integration — review, rescue, and related commands (vendored from openai/codex-plugin-cc)
 
@@ -290,19 +292,23 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 
 <a id="plugin-web-search"></a>
 <details>
-<summary><strong>web-search</strong> — web search, scraping, and discovery skills — Firecrawl, recent social discussion, and YouTube lookup</summary>
+<summary><strong>web-search</strong> — web search, scraping, and discovery skills — Firecrawl, recent social discussion, YouTube lookup, and video watching</summary>
 
 | Skill | Source | Description |
 |---|---|---|
 | `firecrawl` | community | Firecrawl CLI for scraping and crawling |
 | `last30days` | community | Recent public discussion across social platforms |
 | `search-yt-dlp` | local | YouTube search/channel-fetch CLI primitive |
+| `watch` | community | Watch a video (URL or file) through timestamped frames and a transcript |
+
+`watch` is from [`bradautomates/claude-video`](https://github.com/bradautomates/claude-video) by Bradley Bonanno, under the [MIT licence](plugins/web-search/skills/watch/LICENSE), copied unchanged. Its setup-check hook is not included; the skill checks its own setup on first use. With a Gemini, Groq or OpenAI key configured, it sends video or audio to that service.
 
 **Requires these CLIs:**
 
 | CLI | Install |
 |---|---|
 | `yt-dlp` | `brew install yt-dlp` |
+| `ffmpeg` | `brew install ffmpeg` |
 | `firecrawl` | `npm install -g firecrawl-cli@latest` |
 
 </details>
@@ -320,6 +326,28 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 | CLI | Install |
 |---|---|
 | `playwright-cli` | `npm install -g @playwright/cli@latest` |
+
+</details>
+
+<a id="plugin-film-studio"></a>
+<details>
+<summary><strong>film-studio</strong> — video production skills — short films made entirely in code</summary>
+
+| Skill | Source | Description |
+|---|---|---|
+| `lemo-opuscar` | community | Direct and render a short film in code, in one of the Lemo-Opuscar library's styles |
+
+On first use the skill clones the style library into `~/lemo-opuscar` and installs its packages there.
+
+**Credit and licence:** [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), copied unchanged. Markdown (including `SKILL.md`) is [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); code is MIT. The upstream [licence terms](plugins/film-studio/skills/lemo-opuscar/LICENSE) also permit using the docs to make your own films, commercial ones included, but not selling them or putting them into a commercial product.
+
+**Requires these CLIs:**
+
+| CLI | Install |
+|---|---|
+| `node` (20+) | `brew install node` |
+| `ffmpeg` (7+) | `brew install ffmpeg` |
+| `uv` (or Python 3.11+) | `brew install uv` |
 
 </details>
 
@@ -470,7 +498,7 @@ Because the vendored copy's own manifest is authoritative, `build.py` skips its 
 ### Add a Community Skill
 
 1. Find the GitHub repo containing the skill, and the exact path to its `SKILL.md` within that repo
-2. Add an entry in `bundles.yaml` with `source: community`, `repo:`, and `path:`
+2. Add an entry in `bundles.yaml` with `source: community`, `repo:`, and `path:`; if the licence file sits outside `path`, list it under `notices:`, and credit the author under the plugin's table above
 3. Run `make fetch` (clones the repo and copies the skill into the plugin)
 
 <a id="add-new-plugin"></a>
