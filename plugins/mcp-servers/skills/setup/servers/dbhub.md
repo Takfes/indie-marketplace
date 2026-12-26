@@ -3,6 +3,8 @@
 One server for Postgres, MySQL, MariaDB, SQL Server, SQLite and more, by Bytebase.
 
 - Docs: https://dbhub.ai and https://github.com/bytebase/dbhub
+- **Pick this** to browse and query data, on any of these engines. **Pick `pgquery`** to tune or
+  diagnose a Postgres database (query plans, index advice, health checks). Both can be installed.
 - Needs: Node 22.5 or newer. No Docker.
 - Before adding: copy `dbhub.toml` from this folder to `~/.config/dbhub/dbhub.toml`, unless the
   user already has one there. The plugin's own folder moves on every update, so do not point at it.

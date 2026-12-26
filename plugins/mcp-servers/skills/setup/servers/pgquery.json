@@ -1,0 +1,5 @@
+{
+  "command": "uvx",
+  "args": ["postgres-mcp", "--access-mode=restricted"],
+  "env": { "DATABASE_URI": "${PGQUERY_URI}" }
+}

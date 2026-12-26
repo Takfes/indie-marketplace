@@ -148,7 +148,7 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 
 | Skill | Source | Description |
 |---|---|---|
-| `setup` | local | Lists available and installed servers, and guides adding one: Exa, context7, Azure, Azure DevOps, AKS, DBHub, Zotero, NotebookLM |
+| `setup` | local | Lists available and installed servers, and guides adding one: Exa, context7, Azure, Azure DevOps, AKS, DBHub, pgquery, Zotero, NotebookLM |
 
 </details>
 
