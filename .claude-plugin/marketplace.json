@@ -59,13 +59,18 @@
     },
     {
       "name": "web-search",
-      "description": "Web search, scraping, and discovery skills \u2014 Firecrawl, recent social discussion, and YouTube lookup",
+      "description": "Web search, scraping, and discovery skills \u2014 Firecrawl, recent social discussion, YouTube lookup, and video watching",
       "source": "./plugins/web-search"
     },
     {
       "name": "browser",
       "description": "Browser automation skill \u2014 general actions via the Playwright CLI",
       "source": "./plugins/browser"
+    },
+    {
+      "name": "film-studio",
+      "description": "Video production skills \u2014 direct and render short films made entirely in code",
+      "source": "./plugins/film-studio"
     },
     {
       "name": "superpowers",

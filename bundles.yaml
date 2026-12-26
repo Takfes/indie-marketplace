@@ -22,6 +22,10 @@
 #                     to fetch every skill directory found directly under
 #                     it as its own skill, instead of naming one explicitly.
 #                     `name` becomes just a log label for these entries.
+#               notices: optional list of licence/notice files, relative to
+#                     the repo root, copied into the skill folder on fetch.
+#                     Use it when upstream keeps them outside `path`.
+#                     Single skills only, not wildcard entries.
 #
 # plugin.hooks (optional, top-level sibling of `skills:`):
 #   Same idea as a community skill, but fetches a hooks/ directory verbatim
@@ -395,11 +399,11 @@ plugins:
         path: "skills/azure-devops-cli"
 
   # ---------------------------------------------------------------------------
-  # web-search — scraping, recent public discussion, and YouTube
-  # search/lookup.
+  # web-search — scraping, recent public discussion, YouTube search/lookup,
+  # and watching videos.
   # ---------------------------------------------------------------------------
   - name: web-search
-    description: Web search, scraping, and discovery skills — Firecrawl, recent social discussion, and YouTube lookup
+    description: Web search, scraping, and discovery skills — Firecrawl, recent social discussion, YouTube lookup, and video watching
     skills:
       # Firecrawl's own umbrella skill — SKILL.md plus rules/. Deliberately
       # CLI + skill instead of Firecrawl's own MCP server: the skill teaches
@@ -424,6 +428,15 @@ plugins:
       - name: search-yt-dlp
         source: local
 
+      # Reads a video as frames + transcript (needs yt-dlp and ffmpeg), or
+      # sends it to Gemini if the user sets up a key. Only the skill folder:
+      # upstream's SessionStart setup-check hook is deliberately left out.
+      - name: watch
+        source: community
+        repo: "https://github.com/bradautomates/claude-video"
+        path: "skills/watch"
+        notices: ["LICENSE"]
+
   # ---------------------------------------------------------------------------
   # browser — general browser automation via the Playwright CLI's own
   # plan/generate/heal workflow. CLI-driven, not an always-on MCP server —
@@ -438,6 +451,21 @@ plugins:
         source: community
         repo: "https://github.com/microsoft/playwright-cli"
         path: "skills/playwright-cli"
+
+  # ---------------------------------------------------------------------------
+  # film-studio — making films in code. Licences are mixed: lemo-opuscar's code
+  # is MIT, its Markdown (SKILL.md included) is CC BY-NC 4.0.
+  # ---------------------------------------------------------------------------
+  - name: film-studio
+    description: Video production skills — direct and render short films made entirely in code
+    skills:
+      # The skill only; on first use it clones the style library into
+      # ~/lemo-opuscar.
+      - name: lemo-opuscar
+        source: community
+        repo: "https://github.com/lemomo-ai/lemo-opuscar"
+        path: "plugin/skills/lemo-opuscar"
+        notices: ["LICENSE", "LICENSES/MIT.txt", "LICENSES/CC-BY-NC-4.0.txt"]
 
   # ---------------------------------------------------------------------------
   # superpowers — obra's methodology skills library (TDD, systematic

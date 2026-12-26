@@ -67,3 +67,33 @@ plugins:
     for name, entry in entries.items():
         manifest = json.loads((project / f"plugins/{name}/.claude-plugin/plugin.json").read_text())
         assert manifest.get("version") == entry.get("version")
+
+
+def test_community_notices_are_copied_from_the_repo_root(project):
+    upstream = project / "upstream"
+    skill = upstream / "skills" / "hello"
+    skill.mkdir(parents=True)
+    (skill / "SKILL.md").write_text("hi")
+    (upstream / "LICENSE").write_text("terms")
+    git = ["git", "-C", str(upstream), "-c", "user.name=t", "-c", "user.email=t@t"]
+    for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "x"]):
+        subprocess.run(git + args, check=True)
+    write_bundles(
+        project,
+        f"""
+marketplace:
+  name: test
+  owner: {{ name: tester }}
+plugins:
+  - name: alpha
+    skills:
+      - name: hello
+        source: community
+        repo: "{upstream}"
+        path: "skills/hello"
+        notices: ["LICENSE"]
+""",
+    )
+    result = run_build(project)
+    assert result.returncode == 0, result.stdout
+    assert (project / "plugins/alpha/skills/hello/LICENSE").read_text() == "terms"
