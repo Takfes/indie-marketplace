@@ -95,6 +95,8 @@ copilot plugin install skillcraft@indie-marketplace
 | Skill | Source | Description |
 |---|---|---|
 | `onboard-project` | local | Fill in a project's Stack, Commands, and Documentation sections in workspace.md |
+| `tldr` | local | Condense long or dense text into a tight briefing: pitch, key bullets, verdict, risks, and open decisions |
+| `branch-rescue` | local | Diagnose, explain, and fix stuck git situations — diverged branches, conflicts, wrong-branch commits, lost work |
 | `grill-me` | community | A relentless interview to sharpen a plan or design |
 | `grilling` | community | Grill the user relentlessly about a plan or design |
 | `handoff` | community | Compact a conversation into a handoff document for another agent |
@@ -158,10 +160,15 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 
 | Skill | Source | Description |
 |---|---|---|
-| `python-packaging` | community | Structure and publish distributable Python packages to PyPI |
+| `python-packaging` | local | Structure and publish distributable Python packages to PyPI |
 | `python-performance-optimization` | local | Profile and optimize Python code with cProfile, tracemalloc, and modern tools — includes an automated hotspot report and a live CPU/memory dashboard |
 | `python-refactor` | local | Restructure tangled code into a clear equivalent while preserving correctness — structural moves only |
 | `python-scan` | local | Run deterministic, read-only Python code analyzers — complexity, documentation coverage, code smells, dead code, duplication, and more — into one structured report |
+| `python-review` | local | Judgment-based critique of Python code — coding standards and whether the code does what it claims |
+| `python-architecture` | local | Whole-module structural critique — interface depth, the deletion test, and seam placement |
+| `python-document` | local | Add missing docstrings, type annotations, and comments without changing behavior |
+| `python-patterns` | local | Apply idiomatic Python patterns and simplifications without changing behavior |
+| `python-quality-tools` | local | Run ruff, mypy, a secret scan, and a dependency audit, fixing what is auto-fixable |
 | `python-testing-patterns` | local | Write a pytest suite for finished Python code — coverage planning, disciplined mocking, and testing anti-patterns |
 | `python-workflow` | local | Orchestrate the pythonista pipeline via `critique` (read-only), `tidy` (safe-tier cleanup), or `ship-it` (cleanup + commit) recipes |
 | `uv-package-manager` | community | Manage dependencies, virtual environments, and workflows with uv |
@@ -179,11 +186,12 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 | `clarity` | local | Untangle a sprawling conversation into a sequenced plan |
 | `devils-advocate` | local | Stress-test reasoning on significant ideas and decisions |
 | `plan-and-critique` | local | Brainstorm → draft → adversarial self-critique → revise cycle |
+| `adversarial-review` | local | Independent expert attack on a finished document or design — ranked findings with fixes |
 | `work-shape` | local | Choose between a prompt, a loop and a graph for a task, and get a ready-to-run brief |
 | `llm-council` | community | Run a decision through a council of 5 AI advisors for a synthesized verdict |
 | `prd` | community | Generate Product Requirements Documents |
 | `claude-handoff` | community | Hand off a conversation to a fresh background agent |
-| `loop-me` | community | Grill me about specs for the workflows I want to build, within this workspace |
+| `claude-loop-engineering` | community | Design loops that run on a schedule or unattended — trigger, stop condition, checker, and state |
 | `doc-coauthoring` | community | Structured workflow for co-authoring docs, proposals, specs, and decision docs |
 
 </details>
@@ -211,6 +219,7 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 | `to-tickets` | community | Break a plan or spec into tracer-bullet tickets with blocking edges |
 | `triage` | community | Move issues and PRs through a categorise/verify/grill triage state machine |
 | `wayfinder` | community | Plan and track work too large for one session as a map of investigation tickets |
+| `wizard` | community | Generate an interactive bash wizard for setup or migration steps only a human can perform |
 
 </details>
 
@@ -381,7 +390,7 @@ Every plugin and every skill in this marketplace is declared in `bundles.yaml`. 
 
 See `bundles.yaml`'s own header comments for the full field-by-field reference. MCP servers are not declared there: they are plain files under `skills/setup/servers/`.
 
-Nothing outside `bundles.yaml` needs to be hand-edited to add, remove, or move a skill — `build.py` regenerates everything else from it.
+To add, remove, or move a skill, edit `bundles.yaml`; `build.py` regenerates the manifests and plugin output from it. The skill tables in this README are maintained by hand, so update them in the same change.
 
 <a id="build-script"></a>
 
