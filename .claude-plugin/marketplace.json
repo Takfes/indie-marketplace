@@ -14,8 +14,58 @@
     },
     {
       "name": "mods",
-      "description": "Claude Code mods \u2014 brain-dump (turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions)",
-      "source": "./plugins/mods"
+      "description": "All the Claude Code mods in this marketplace, in one install",
+      "source": "./plugins/mods/mods"
+    },
+    {
+      "name": "brain-dump",
+      "description": "Turns long voice dumps into a Task / Why / Guardrails / Done brief after a few clarifying questions",
+      "source": "./plugins/mods/brain-dump"
+    },
+    {
+      "name": "filetree",
+      "description": "File tree with git status that shows what Claude is reading and editing (by Kurt Buhler, MIT)",
+      "source": "./plugins/mods/filetree"
+    },
+    {
+      "name": "savvy-progress",
+      "description": "Progress bar above the prompt and a live subagent panel (by johnnyvizz, MIT)",
+      "source": "./plugins/mods/savvy-progress"
+    },
+    {
+      "name": "cache-tax",
+      "description": "Shows the cost of a cold prompt cache and can keep it warm with /keepwarm (by Karan Bansal, MIT)",
+      "source": "./plugins/mods/cache-tax"
+    },
+    {
+      "name": "blast-radius",
+      "description": "Holds risky shell commands and shows what they would change (Anthropic playground, Apache-2.0)",
+      "source": "./plugins/mods/blast-radius"
+    },
+    {
+      "name": "replay-theater",
+      "description": "Step through the file edits of the last turn, one diff at a time (Anthropic playground, Apache-2.0)",
+      "source": "./plugins/mods/replay-theater"
+    },
+    {
+      "name": "chat-inventory",
+      "description": "Side pane with this chat's to-dos, connectors, skills and files (by Ben AI, via kasuken/claude-mods)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/kasuken/claude-mods",
+        "path": "plugins/chat-inventory",
+        "sha": "810026d96ef136bc8e20d4dc1bf189ce819f592a"
+      }
+    },
+    {
+      "name": "mods-panel",
+      "description": "The /mods panel that lists installed mods (by Ben AI, via kasuken/claude-mods)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/kasuken/claude-mods",
+        "path": "plugins/mods",
+        "sha": "810026d96ef136bc8e20d4dc1bf189ce819f592a"
+      }
     },
     {
       "name": "mcp-servers",

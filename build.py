@@ -23,6 +23,8 @@ How it works:
                       and all), optionally pinned to a ref. Skips the
                       usual skill/hooks dispatch and
                       plugin.json owner-stamping.
+  plugin `link:`    → nothing is built; marketplace.json points at a pinned
+                      commit of the author's repo.
 """
 
 import argparse
@@ -354,8 +356,13 @@ def fetch_vendor_plugin(vendor_cfg: dict, plugin_dir: Path, fetch: bool) -> None
     ref = vendor_cfg.get("ref", "").strip()
     ref_label = f" @ {ref}" if ref else ""
 
+    source_file = plugin_dir / "SOURCE.md"
     already_cached = (plugin_dir / ".claude-plugin" / "plugin.json").exists()
-    if already_cached and not fetch:
+    # A changed pin in bundles.yaml re-fetches without needing --fetch.
+    pin_changed = bool(ref) and source_file.exists() and (
+        f"- **Ref:** {ref}\n" not in source_file.read_text(encoding="utf-8")
+    )
+    if already_cached and not fetch and not pin_changed:
         ok("vendored plugin  (cached — run --fetch to update)")
         return
 
@@ -401,22 +408,73 @@ def fetch_vendor_plugin(vendor_cfg: dict, plugin_dir: Path, fetch: bool) -> None
             err(f"vendor — path '{path}' not found in {repo}")
             sys.exit(1)
 
-        shutil.copytree(
-            src,
-            plugin_dir,
-            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".git"),
-            dirs_exist_ok=True,
-        )
+        include = vendor_cfg.get("include") or ["."]
+        notices = vendor_cfg.get("notices", [])
+        for item in [src / i for i in include] + [tmpdir / n for n in notices]:
+            if not item.exists():
+                err(f"vendor — '{item.relative_to(tmpdir)}' not found in {repo}")
+                sys.exit(1)
 
-    (plugin_dir / "SOURCE.md").write_text(
+        # Start empty, so a file upstream renamed or removed doesn't linger.
+        shutil.rmtree(plugin_dir, ignore_errors=True)
+        plugin_dir.mkdir(parents=True)
+
+        ignore = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".git")
+        for item in include:
+            if (src / item).is_dir():
+                shutil.copytree(src / item, plugin_dir / item, ignore=ignore, dirs_exist_ok=True)
+            else:
+                (plugin_dir / item).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src / item, plugin_dir / item)
+        for notice in notices:
+            shutil.copy2(tmpdir / notice, plugin_dir / Path(notice).name)
+
+    changes = _adjust_vendored_manifest(vendor_cfg, plugin_dir)
+
+    source_file.write_text(
         f"# Source\n\n"
         f"- **Repo:** {repo}\n"
         f"- **Path:** `{path}`\n"
         f"- **Ref:** {ref or '(default branch)'}\n"
-        f"- **Fetched:** {date.today()}\n",
+        f"- **Fetched:** {date.today()}\n"
+        + "".join(f"- **Changed here:** {c}\n" for c in changes),
         encoding="utf-8",
     )
     ok(f"vendored plugin  (fetched from {repo}{ref_label})")
+
+
+def _adjust_vendored_manifest(vendor_cfg: dict, plugin_dir: Path) -> list[str]:
+    """
+    The only edits made to a vendored plugin, both in its plugin.json:
+
+      unversioned: true  — drop the author's version, so Claude Code versions
+                           the plugin by git commit and every change we merge
+                           reaches installed copies.
+      defaults: {k: v}   — override a userConfig option's default.
+
+    Returns one line per change, recorded in SOURCE.md.
+    """
+    unversioned = vendor_cfg.get("unversioned", False)
+    defaults = vendor_cfg.get("defaults", {})
+    if not unversioned and not defaults:
+        return []
+
+    manifest_file = plugin_dir / ".claude-plugin" / "plugin.json"
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    changes = []
+    if unversioned and manifest.pop("version", None):
+        changes.append("removed `version` from plugin.json")
+    for key, value in defaults.items():
+        option = manifest.get("userConfig", {}).get(key)
+        if option is None:
+            err(f"vendor — no userConfig option '{key}' to set a default for")
+            sys.exit(1)
+        option["default"] = value
+        changes.append(f"userConfig `{key}` defaults to `{value}`")
+    manifest_file.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return changes
 
 
 # ---------------------------------------------------------------------------
@@ -431,7 +489,9 @@ def build_plugin(plugin: dict, owner: dict, fetch: bool, fetch_only: bool = Fals
     fetch=True       → re-fetch community content from upstream before copying.
     """
     name = plugin["name"]
-    plugin_dir = PLUGINS_DIR / name
+    if plugin.get("link"):
+        return  # only a marketplace entry; see _plugin_manifest_entry
+    plugin_dir = PLUGINS_DIR / plugin.get("dir", name)
     claude_plugin_dir = plugin_dir / ".claude-plugin"
 
     action = "Fetching community skills in" if fetch_only else "Building plugin"
@@ -477,11 +537,13 @@ def build_plugin(plugin: dict, owner: dict, fetch: bool, fetch_only: bool = Fals
     # No default version: without one, Claude Code versions the plugin by git
     # commit, so installed copies pick up every change.
     plugin_json = {
-        "name": name,
+        "name": plugin.get("manifest_name", name),
         "description": plugin.get("description", ""),
         **_version_field(plugin),
         "author": owner,
     }
+    if plugin.get("dependencies"):
+        plugin_json["dependencies"] = plugin["dependencies"]
     (claude_plugin_dir / "plugin.json").write_text(
         json.dumps(plugin_json, indent=2) + "\n", encoding="utf-8"
     )
@@ -498,11 +560,16 @@ def _version_field(p: dict) -> dict:
 
 def _plugin_manifest_entry(p: dict) -> dict:
     """Build a single plugin entry for marketplace.json."""
+    link = p.get("link")
+    if link:
+        source = {"source": "git-subdir", **{k: link[k] for k in ("url", "path", "sha")}}
+    else:
+        source = f"./plugins/{p.get('dir', p['name'])}"
     return {
         "name": p["name"],
         "description": p.get("description", ""),
         **_version_field(p),
-        "source": f"./plugins/{p['name']}",
+        "source": source,
     }
 
 

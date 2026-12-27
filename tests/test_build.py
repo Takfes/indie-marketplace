@@ -97,3 +97,86 @@ plugins:
     result = run_build(project)
     assert result.returncode == 0, result.stdout
     assert (project / "plugins/alpha/skills/hello/LICENSE").read_text() == "terms"
+
+
+def test_vendor_copies_the_included_files_and_adjusts_the_manifest(project):
+    upstream = project / "upstream"
+    (upstream / "mod/.claude-plugin").mkdir(parents=True)
+    (upstream / "mod/.claude-plugin/plugin.json").write_text(
+        json.dumps(
+            {"name": "m", "version": "9.0.0", "userConfig": {"work": {"default": "on"}}}
+        )
+    )
+    (upstream / "mod/hooks.ts").write_text("code")
+    (upstream / "mod/demo.gif").write_text("big")
+    (upstream / "LICENSE").write_text("terms")
+    git = ["git", "-C", str(upstream), "-c", "user.name=t", "-c", "user.email=t@t"]
+    for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "x"]):
+        subprocess.run(git + args, check=True)
+    sha = subprocess.run(
+        git + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+
+    write_bundles(
+        project,
+        f"""
+marketplace:
+  name: test
+  owner: {{ name: tester }}
+plugins:
+  - name: m
+    dir: mods/m
+    vendor:
+      repo: "{upstream}"
+      path: "mod"
+      ref: "{sha}"
+      include: [.claude-plugin/plugin.json, hooks.ts]
+      notices: [LICENSE]
+      unversioned: true
+      defaults: {{ work: "off" }}
+""",
+    )
+    result = run_build(project)
+    assert result.returncode == 0, result.stdout + result.stderr
+    built = project / "plugins/mods/m"
+    assert sorted(f.name for f in built.rglob("*") if f.is_file()) == [
+        "LICENSE",
+        "SOURCE.md",
+        "hooks.ts",
+        "plugin.json",
+    ]
+    manifest = json.loads((built / ".claude-plugin/plugin.json").read_text())
+    assert "version" not in manifest
+    assert manifest["userConfig"]["work"]["default"] == "off"
+    market = json.loads((project / ".claude-plugin/marketplace.json").read_text())
+    assert market["plugins"][0]["source"] == "./plugins/mods/m"
+
+
+def test_link_and_bundle_entries(project):
+    write_bundles(
+        project,
+        """
+marketplace:
+  name: test
+  owner: { name: tester }
+plugins:
+  - name: pack
+    manifest_name: pack-bundle
+    dependencies: [far]
+  - name: far
+    link: { url: "https://example.com/r", path: "plugins/far", sha: "abc" }
+""",
+    )
+    result = run_build(project)
+    assert result.returncode == 0, result.stdout + result.stderr
+    manifest = json.loads((project / "plugins/pack/.claude-plugin/plugin.json").read_text())
+    assert manifest["name"] == "pack-bundle"
+    assert manifest["dependencies"] == ["far"]
+    assert not (project / "plugins/far").exists()
+    market = json.loads((project / ".claude-plugin/marketplace.json").read_text())
+    assert market["plugins"][1]["source"] == {
+        "source": "git-subdir",
+        "url": "https://example.com/r",
+        "path": "plugins/far",
+        "sha": "abc",
+    }
