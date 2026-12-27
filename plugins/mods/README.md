@@ -27,11 +27,17 @@ dependencies through an update needs 2.1.319 or newer.
 | `cache-tax` | Shows the cost of a cold cache, can keep it warm | `/keepwarm` | [Karan Bansal](https://github.com/karanb192/cache-tax), MIT |
 | `blast-radius` | Holds risky shell commands until you approve | | [Anthropic playground](https://github.com/anthropics/claude-code-playground), Apache-2.0 |
 | `replay-theater` | Steps through the last turn's edits | `/replay` | [Anthropic playground](https://github.com/anthropics/claude-code-playground), Apache-2.0 |
+| `skins` | New look for tool rows and replies, usage band, skins | `/skin` | [hellosverre](https://github.com/hellosverre/claude-skins), MIT |
 | `chat-inventory` | To-dos, connectors, skills and files in this chat | `/inventory` | [Ben AI, via kasuken](https://github.com/kasuken/claude-mods), no licence: linked |
 | `mods-panel` | Lists installed mods | `/mods` | [Ben AI, via kasuken](https://github.com/kasuken/claude-mods), no licence: linked |
 
 Two defaults are changed from the authors' own: filetree's **Follow work** and cache-tax's
 **Auto keepwarm** start off. Change them in `/config`.
+
+`skins` turns its **noir** look on at install: `/skin <name>` changes it and `/skin off`
+brings back Claude Code's own. Ignore the update commands in its own README; this copy
+updates like the others here. It still asks GitHub once a day for the author's latest
+version number, but shows no notice.
 
 The `/mods` panel can switch `chat-inventory` on and off. For the others use `/plugin`.
 The bundle needs all its members enabled, so to drop one, remove it from the list in

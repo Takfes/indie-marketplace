@@ -135,6 +135,7 @@ plugins:
       - cache-tax
       - blast-radius
       - replay-theater
+      - skins
       - chat-inventory
       - mods-panel
 
@@ -193,6 +194,17 @@ plugins:
       path: "claude-code/mods/replay-theater"
       ref: "569c5283d9a0a7ee7938df85bb32e4f48cbb8c86"
       notices: [LICENSE]
+      unversioned: true
+
+  - name: skins
+    dir: mods/skins
+    description: Restyles tool rows and replies, adds a usage band and sixteen skins, switched with /skin (by hellosverre, MIT)
+    vendor:
+      repo: "https://github.com/hellosverre/claude-skins"
+      path: "."
+      ref: "564029b5557f68230e3448be925f4efd2eeb6263" # v0.6.0
+      include: [.claude-plugin/plugin.json, hooks, types, LICENSE, README.md]
+      # Also silences its "new release" toast, which names the author's marketplace.
       unversioned: true
 
   # No licence upstream, so these two are linked at a pinned commit, not copied.

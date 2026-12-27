@@ -146,6 +146,7 @@ Each mod is its own plugin under `plugins/mods/`; `mods-bundle` lists them as de
 | `cache-tax` | [karanb192](https://github.com/karanb192/cache-tax) | Cold-cache cost warning and `/keepwarm` |
 | `blast-radius` | [Anthropic](https://github.com/anthropics/claude-code-playground) | Holds risky shell commands until you approve |
 | `replay-theater` | [Anthropic](https://github.com/anthropics/claude-code-playground) | Steps through the last turn's edits |
+| `skins` | [hellosverre](https://github.com/hellosverre/claude-skins) | New look for tool rows and replies; `/skin` |
 | `chat-inventory` | [kasuken](https://github.com/kasuken/claude-mods) (linked) | This chat's to-dos, connectors, skills and files |
 | `mods-panel` | [kasuken](https://github.com/kasuken/claude-mods) (linked) | `/mods` panel listing installed mods |
 
