@@ -48,6 +48,11 @@
       "source": "./plugins/mods/replay-theater"
     },
     {
+      "name": "skins",
+      "description": "Part of mods-bundle: restyles tool rows and replies, adds a usage band and sixteen skins, switched with /skin (by hellosverre, MIT)",
+      "source": "./plugins/mods/skins"
+    },
+    {
       "name": "chat-inventory",
       "description": "Part of mods-bundle: side pane with this chat's to-dos, connectors, skills and files (by Ben AI, via kasuken/claude-mods)",
       "source": {
