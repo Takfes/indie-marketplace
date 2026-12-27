@@ -1,11 +1,11 @@
 # mods
 
 Claude Code mods: changes to Claude Code's own behaviour and interface. One folder per
-mod, each its own plugin. `mods/` holds no code; it only lists the others as
+mod, each its own plugin. `mods-bundle/` holds no code; it only lists the others as
 dependencies, so one command installs them all:
 
 ```
-/plugin install mods@indie-marketplace
+/plugin install mods-bundle@indie-marketplace
 ```
 
 Restart Claude Code afterwards. Needs Claude Code 2.1.347 or newer. Installing or updating
@@ -35,7 +35,7 @@ Two defaults are changed from the authors' own: filetree's **Follow work** and c
 
 The `/mods` panel can switch `chat-inventory` on and off. For the others use `/plugin`.
 The bundle needs all its members enabled, so to drop one, remove it from the list in
-`bundles.yaml`. Uninstalling `mods` leaves the others in place; `claude plugin prune` removes them.
+`bundles.yaml`. Uninstalling `mods-bundle` leaves the others in place; `claude plugin prune` removes them.
 
 ## Updating a third-party mod
 
@@ -46,7 +46,7 @@ with your permissions. Each copied mod's `SOURCE.md` lists what was changed here
 ## Adding a mod
 
 1. Add a plugin to `bundles.yaml` with `dir: mods/<name>` (and a `vendor:` or `link:`
-   block if it isn't yours), and add its name to `mods`' `dependencies`.
+   block if it isn't yours), and add its name to `mods-bundle`'s `dependencies`.
 2. Run `./build.py`.
 3. For your own mod, write `plugins/mods/<name>/hooks/` (see `brain-dump`), then check it
    with `claude plugin validate` and `claude plugin test`.

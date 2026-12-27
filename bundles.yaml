@@ -13,11 +13,12 @@
 #
 # plugin.dir (optional): folder under plugins/, when it isn't the plugin name.
 #
-# plugin.manifest_name (optional): the name inside plugin.json, when it must
-# differ from the marketplace name.
-#
 # plugin.dependencies (optional, list): plugin names installed along with this
-# one. A plugin with only this is a bundle.
+# one. A plugin with only this is a bundle; its members' marketplace
+# descriptions start with "Part of <bundle>:".
+#
+# marketplace.renames (optional, map): former plugin name → current name, so
+# existing installs move over. Append only; never edit or remove an entry.
 #
 # plugin.link (optional): the plugin is not copied here. marketplace.json points
 # at `path` inside the git repo `url`, pinned to the full commit `sha`.
@@ -75,6 +76,8 @@ marketplace:
   owner:
     name: Takis Fessas
     url: https://github.com/Takfes
+  renames:
+    mods: mods-bundle
 
 plugins:
 
@@ -114,7 +117,7 @@ plugins:
 
   # ---------------------------------------------------------------------------
   # mods — Claude Code mods. Everything sits under plugins/mods/, one plugin
-  # per mod. `mods` itself holds no code: it lists the others as dependencies,
+  # per mod. `mods-bundle` holds no code: it lists the others as dependencies,
   # so installing it installs them all. To add a mod, add its plugin here and
   # its name to that list.
   #
@@ -122,11 +125,8 @@ plugins:
   # To update one, change the commit, run ./build.py, and review the diff:
   # mods run with your permissions.
   # ---------------------------------------------------------------------------
-  - name: mods
-    dir: mods/mods
-    # mods-panel's own manifest is also named `mods`, and Claude Code loads
-    # only one hooks module per manifest name. Installing still says `mods`.
-    manifest_name: mods-bundle
+  - name: mods-bundle
+    dir: mods/mods-bundle
     description: All the Claude Code mods in this marketplace, in one install
     dependencies:
       - brain-dump

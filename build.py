@@ -537,7 +537,7 @@ def build_plugin(plugin: dict, owner: dict, fetch: bool, fetch_only: bool = Fals
     # No default version: without one, Claude Code versions the plugin by git
     # commit, so installed copies pick up every change.
     plugin_json = {
-        "name": plugin.get("manifest_name", name),
+        "name": name,
         "description": plugin.get("description", ""),
         **_version_field(plugin),
         "author": owner,
@@ -558,16 +558,19 @@ def _version_field(p: dict) -> dict:
     return {"version": p["version"]} if p.get("version") else {}
 
 
-def _plugin_manifest_entry(p: dict) -> dict:
+def _plugin_manifest_entry(p: dict, bundle: str | None = None) -> dict:
     """Build a single plugin entry for marketplace.json."""
     link = p.get("link")
     if link:
         source = {"source": "git-subdir", **{k: link[k] for k in ("url", "path", "sha")}}
     else:
         source = f"./plugins/{p.get('dir', p['name'])}"
+    description = p.get("description", "")
+    if bundle:  # say so in the /plugin list, where bundles aren't grouped
+        description = f"Part of {bundle}: {description[:1].lower()}{description[1:]}"
     return {
         "name": p["name"],
-        "description": p.get("description", ""),
+        "description": description,
         **_version_field(p),
         "source": source,
     }
@@ -578,12 +581,14 @@ def write_marketplace(config: dict) -> None:
     mp = config["marketplace"]
     plugins = config.get("plugins", [])
 
+    bundle_of = {d: p["name"] for p in plugins for d in p.get("dependencies", [])}
     manifest = {
         "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
         "name": mp["name"],
         "description": mp.get("description", ""),
         "owner": mp["owner"],
-        "plugins": [_plugin_manifest_entry(p) for p in plugins],
+        "plugins": [_plugin_manifest_entry(p, bundle_of.get(p["name"])) for p in plugins],
+        **({"renames": mp["renames"]} if mp.get("renames") else {}),
     }
 
     MARKETPLACE_FILE.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

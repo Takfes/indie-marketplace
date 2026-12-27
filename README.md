@@ -27,7 +27,7 @@ Available plugins:
 |---|---|
 | `essentials` | `/plugin install essentials@indie-marketplace` |
 | `skillcraft` | `/plugin install skillcraft@indie-marketplace` |
-| `mods` | `/plugin install mods@indie-marketplace` (installs every mod below) |
+| `mods-bundle` | `/plugin install mods-bundle@indie-marketplace` (installs every mod below) |
 | `mcp-servers` | `/plugin install mcp-servers@indie-marketplace` |
 | `pythonista` | `/plugin install pythonista@indie-marketplace` |
 | `thinktank` | `/plugin install thinktank@indie-marketplace` |
@@ -75,7 +75,7 @@ copilot plugin install skillcraft@indie-marketplace
 
 - [essentials](#plugin-essentials) — always-on baseline: session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
 - [skillcraft](#plugin-skillcraft) — meta-skills for managing, creating, and distributing skills and agents
-- [mods](#plugin-mods) — Claude Code mods, installed as one bundle
+- [mods-bundle](#plugin-mods) — Claude Code mods, installed as one bundle
 - [mcp-servers](#plugin-mcp-servers) — a menu of MCP servers with guided setup
 - [pythonista](#plugin-pythonista) — Python development, packaging, testing, and refactoring skills
 - [thinktank](#plugin-thinktank) — thinking, planning, and ideation skills
@@ -134,9 +134,9 @@ copilot plugin install skillcraft@indie-marketplace
 
 <a id="plugin-mods"></a>
 <details>
-<summary><strong>mods</strong> — every Claude Code mod in this marketplace, in one install</summary>
+<summary><strong>mods-bundle</strong> — every Claude Code mod in this marketplace, in one install</summary>
 
-Each mod is its own plugin under `plugins/mods/`; `mods` lists them as dependencies. Each one can also be installed on its own. See [`plugins/mods/README.md`](plugins/mods/README.md) for authors, licences, changed defaults and how to update or add one.
+Each mod is its own plugin under `plugins/mods/`; `mods-bundle` lists them as dependencies. Each one can also be installed on its own. See [`plugins/mods/README.md`](plugins/mods/README.md) for authors, licences, changed defaults and how to update or add one.
 
 | Plugin | Source | Description |
 |---|---|---|
