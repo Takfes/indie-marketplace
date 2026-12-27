@@ -159,9 +159,9 @@ def test_link_and_bundle_entries(project):
 marketplace:
   name: test
   owner: { name: tester }
+  renames: { old-pack: pack }
 plugins:
   - name: pack
-    manifest_name: pack-bundle
     dependencies: [far]
   - name: far
     link: { url: "https://example.com/r", path: "plugins/far", sha: "abc" }
@@ -170,10 +170,11 @@ plugins:
     result = run_build(project)
     assert result.returncode == 0, result.stdout + result.stderr
     manifest = json.loads((project / "plugins/pack/.claude-plugin/plugin.json").read_text())
-    assert manifest["name"] == "pack-bundle"
     assert manifest["dependencies"] == ["far"]
     assert not (project / "plugins/far").exists()
     market = json.loads((project / ".claude-plugin/marketplace.json").read_text())
+    assert market["renames"] == {"old-pack": "pack"}
+    assert market["plugins"][1]["description"].startswith("Part of pack: ")
     assert market["plugins"][1]["source"] == {
         "source": "git-subdir",
         "url": "https://example.com/r",
