@@ -20,7 +20,7 @@ Take these from the message. Never open with an interview.
 
 - **Topic.**
 - **Questions**, if the user gave any.
-- **Purpose**: what the answer is for (understand, decide, or produce something). Not stated: state your best guess and let the user correct it at the first stop.
+- **Purpose**: what the answer is for (learn, decide, or produce something). Not stated: state your best guess and let the user correct it at the first stop.
 - **Depth**: how many rounds may run after the steering stop. `quick` 1, `standard` 3 (default), `deep` 5.
 
 ## Files
@@ -82,6 +82,23 @@ A follow-up needs a trigger in the evidence. Name the finding.
 
 **Swap test.** Replace the topic with another one. If the question still makes sense, it is too generic: rewrite or drop it. "What are the risks?" fails. This applies to your own draft questions too; the user's questions stay as they wrote them.
 
+**Make the user want the answer.** Build a question on a puzzle, a result that looks wrong, or a mistake people really make. Not a chapter title.
+
+- Flat: "How does the Kalman gain work?"
+- Better: "The filter decides how much to trust tomorrow's reading before seeing it. How?"
+
+Open with one the user can picture without knowing the jargon. Never state a puzzle as true unless a source or your own check supports it.
+
+**When the purpose is to learn**, look for a question behind each of these moves, and skip any that gives nothing specific here:
+
+- where the idea ends: what it is often mistaken for
+- what it adds over the nearest thing the user already knows
+- how it works in the smallest case that still shows the idea, then built up
+- where it breaks, and how you would notice
+- what the user could rebuild by hand
+
+Order them so each answer helps with the next.
+
 **After the steering stop**, add a question only if a must-answer one depends on it. Park everything else on the board for the report. Never hold more than eight active questions.
 
 ## Perspectives
@@ -93,6 +110,7 @@ No fixed list. Ask who lives with the consequences of the answer and who disagre
 | Question | Answered when |
 |---|---|
 | Fact | One primary source, or two independent ones that agree |
+| Concept (what it is, how it works) | An authoritative source, a smallest worked example whose numbers you recomputed, and one case where it fails |
 | Judgement | Two independent sources, and the strongest opposing case addressed |
 | Forecast | A range with its assumptions, and who disagrees |
 
@@ -125,6 +143,7 @@ If the evidence undermines a must-answer question itself, say so in the report. 
 Follow the report format in `references/formats.md`. Limits: `quick` 500 words, `standard` 1,000, `deep` 1,800, sources excluded.
 
 - Answer first. If the purpose is to decide, end in a recommendation and what would change it.
+- If the purpose is to learn, build up from the smallest example, explain each term when it first appears, and end with three questions the user can test themselves on. Each worked example is a file they can change: a spreadsheet with live formulas when they ask for Excel or the maths is arithmetic.
 - Put the link beside each claim, not in a list at the end.
 - Mark your own conclusions as **Inference**. Everything unmarked must be in a linked source.
 - Keep targets, plans and forecasts apart from measured results.

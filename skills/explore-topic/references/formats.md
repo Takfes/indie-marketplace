@@ -4,7 +4,7 @@
 
 ```
 # <Topic>
-Purpose: <understand | decide | produce>: <one line>
+Purpose: <learn | decide | produce>: <one line>
 Depth: standard (3 rounds after steering)
 Round: 0
 Perspectives: <two or three>, skeptic
@@ -21,7 +21,7 @@ Steered: no
 - Round 1: <what changed, or "nothing changed">
 ```
 
-- Kind: `fact`, `judgement` or `forecast`.
+- Kind: `fact`, `concept`, `judgement` or `forecast`.
 - State: `open`, `partly`, `disputed`, `answered` or `unanswerable`.
 - Must answer: blank until the steering stop.
 - Last changed: the round in which the answer, not the wording, last changed. The Dry rule reads this column.
@@ -53,6 +53,9 @@ Copy quotes from the opened page. No quote, no entry.
 ## What you didn't ask but should know
 ## Recommendation            (only when the purpose is to decide)
 <The call, and what would change it.>
+
+## Test yourself            (only when the purpose is to learn)
+<Three questions, answers underneath.>
 
 ## Still open
 <Unanswered questions and why. Parked questions worth a next run.>
