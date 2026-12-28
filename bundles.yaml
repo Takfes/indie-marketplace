@@ -504,6 +504,10 @@ plugins:
       - name: search-yt-dlp
         source: local
 
+      # Fixed list of consulting firms -> scan or topic pitch, with proof rules.
+      - name: consulting-digest
+        source: local
+
       # Reads a video as frames + transcript (needs yt-dlp and ffmpeg), or
       # sends it to Gemini if the user sets up a key. Only the skill folder:
       # upstream's SessionStart setup-check hook is deliberately left out.
