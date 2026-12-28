@@ -73,7 +73,7 @@ copilot plugin install skillcraft@indie-marketplace
 
 ## 2. What's Included — Plugins and Their Skills
 
-- [essentials](#plugin-essentials) — always-on baseline: session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
+- [essentials](#plugin-essentials) — always-on baseline: session lifecycle hooks plus everyday grilling, handoff, teaching, and terse-mode skills
 - [skillcraft](#plugin-skillcraft) — meta-skills for managing, creating, and distributing skills and agents
 - [mods-bundle](#plugin-mods) — Claude Code mods, installed as one bundle
 - [mcp-servers](#plugin-mcp-servers) — a menu of MCP servers with guided setup
@@ -83,7 +83,7 @@ copilot plugin install skillcraft@indie-marketplace
 - [officetools](#plugin-officetools) — create and edit Office documents — docx, pdf, pptx, and xlsx — and build consulting-style decks
 - [frontend](#plugin-frontend) — frontend design and UI craft skills — design, iterate, and critique frontend interfaces
 - [database](#plugin-database) — SQL and data engineering skills — query review, optimization, and table profiling
-- [azdevops](#plugin-azdevops) — DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps
+- [azdevops](#plugin-azdevops) — DevOps and infrastructure skills — containers, Azure DevOps, and Kusto
 - [web-search](#plugin-web-search) — web search, scraping, and discovery skills — Firecrawl, recent social discussion, YouTube lookup, and video watching
 - [browser](#plugin-browser) — browser automation skill — general actions via the Playwright CLI
 - [film-studio](#plugin-film-studio) — video production skills — short films made entirely in code
@@ -92,11 +92,10 @@ copilot plugin install skillcraft@indie-marketplace
 
 <a id="plugin-essentials"></a>
 <details>
-<summary><strong>essentials</strong> — Always-on baseline — session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills</summary>
+<summary><strong>essentials</strong> — Always-on baseline — session lifecycle hooks plus everyday grilling, handoff, teaching, and terse-mode skills</summary>
 
 | Skill | Source | Description |
 |---|---|---|
-| `onboard-project` | local | Fill in a project's Stack, Commands, and Documentation sections in workspace.md |
 | `tldr` | local | Condense long or dense text into a tight briefing: pitch, key bullets, verdict, risks, and open decisions |
 | `branch-rescue` | local | Diagnose, explain, and fix stuck git situations — diverged branches, conflicts, wrong-branch commits, lost work |
 | `grill-me` | community | A relentless interview to sharpen a plan or design |
@@ -105,7 +104,6 @@ copilot plugin install skillcraft@indie-marketplace
 | `caveman` | community | Ultra-compressed communication mode — cuts output tokens while keeping technical accuracy |
 | `teach` | community | Teach the user a new skill or concept, within this workspace |
 | `git-cleanup` | community | Safely analyze and clean up local git branches and worktrees — merged, superseded, or active |
-| `git-commit` | community | Conventional commit message analysis, intelligent staging, and message generation |
 | `hooks/notify` | local | Stop hook — sound alert when Claude finishes responding |
 | `hooks/permission-alert` | local | Notification hook — sound alert when a permission prompt is waiting |
 
@@ -127,8 +125,7 @@ copilot plugin install skillcraft@indie-marketplace
 | `skill-downloader` | local | Sparse-checkout a specific skill folder from a GitHub repo |
 | `plugin-authoring` | local | Reference snapshot of Claude Code's built-in skill for writing mods (hooks modules) |
 | `skill-creator` | community | Create, edit, and evaluate new skills |
-| `find-skills` | community | Discover and install skills matching a described need |
-| `agent-development` | community | Guidance on building subagents for Claude Code |
+| `find-skills` | local | Discover and install skills matching a described need |
 
 </details>
 
@@ -195,16 +192,11 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 
 | Skill | Source | Description |
 |---|---|---|
-| `clarity` | local | Untangle a sprawling conversation into a sequenced plan |
+| `untangle` | local | Untangle a sprawling conversation into a sequenced plan |
 | `devils-advocate` | local | Stress-test reasoning on significant ideas and decisions |
-| `plan-and-critique` | local | Brainstorm → draft → adversarial self-critique → revise cycle |
 | `adversarial-review` | local | Independent expert attack on a finished document or design — ranked findings with fixes |
 | `work-shape` | local | Choose between a prompt, a loop and a graph for a task, and get a ready-to-run brief |
 | `llm-council` | community | Run a decision through a council of 5 AI advisors for a synthesized verdict |
-| `prd` | community | Generate Product Requirements Documents |
-| `claude-handoff` | community | Hand off a conversation to a fresh background agent |
-| `claude-loop-engineering` | community | Design loops that run on a schedule or unattended — trigger, stop condition, checker, and state |
-| `doc-coauthoring` | community | Structured workflow for co-authoring docs, proposals, specs, and decision docs |
 
 </details>
 
@@ -281,16 +273,12 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 
 <a id="plugin-azdevops"></a>
 <details>
-<summary><strong>azdevops</strong> — DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps</summary>
+<summary><strong>azdevops</strong> — DevOps and infrastructure skills — containers, Azure DevOps, and Kusto</summary>
 
 | Skill | Source | Description |
 |---|---|---|
 | `azure-kusto` | community | Query and analyze data in Azure Data Explorer (Kusto/ADX) using KQL |
-| `multi-stage-dockerfile` | community | Create optimized multi-stage Dockerfiles for any language or framework |
 | `devcontainer-setup` | community | Create devcontainers with Claude Code, language-specific tooling, and persistent volumes |
-| `helm-chart-scaffolding` | community | Design, organize, and manage Helm charts for templating Kubernetes applications |
-| `kubernetes-specialist` | community | Deploy and manage Kubernetes workloads — manifests, RBAC, NetworkPolicies, GitOps |
-| `ci-cd-and-automation` | community | Set up CI/CD pipelines, quality gates, test runners, and deployment strategies |
 | `azure-devops-cli` | community | Azure DevOps CLI — repos, pipelines, builds, PRs, work items |
 
 **Requires these CLIs:**
@@ -298,8 +286,6 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 | CLI | Install |
 |---|---|
 | `az` | `brew install azure-cli` |
-| `kubectl` | `brew install kubectl` |
-| `helm` | `brew install helm` |
 
 </details>
 

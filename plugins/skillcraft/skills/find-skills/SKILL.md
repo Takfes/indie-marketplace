@@ -94,13 +94,13 @@ Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
 
 ### Step 6: Offer to Install
 
-If the user wants to proceed, you can install the skill for them:
+Ask before installing, and ask where: this project (the default) or globally for every project (`-g`). Once the user has agreed:
 
 ```bash
-npx skills add <owner/repo@skill> -g -y
+npx skills add <owner/repo@skill> -y
 ```
 
-The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
+Add `-g` only if they chose a global install. `-y` skips the CLI's own prompts, which is why their agreement comes first.
 
 ## Common Skill Categories
 

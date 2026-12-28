@@ -20,7 +20,7 @@ Both do the exact same thing. The Python version is more robust and provides bet
 
 ### Can I specify inputs without interactive prompts?
 
-The current version uses interactive prompts for safety and clarity. If you want to script it programmatically, you can modify the scripts or source the Python module directly.
+The Python script prompts for details by default. To script it, pass `--repo` and `--path` (plus `--branch`, `--dest` or `--force` as needed). The bash script is interactive only.
 
 ### What if I want to download from a private GitHub repository?
 

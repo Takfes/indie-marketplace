@@ -25,7 +25,7 @@ These are layers, not rivals. Loops and graphs run inside a harness, and one ste
 ## Scope
 
 - Does: choose the shape and write the brief. Starts the work only when asked.
-- Not for: building a scheduled or unattended loop (`claude-loop-engineering`), or attacking finished work (`adversarial-review`).
+- Not for: attacking finished work (`adversarial-review`).
 - Small, clear task: say "just prompt it", give the prompt, and stop. No ceremony.
 
 Two entry points:
@@ -89,7 +89,7 @@ Give a ready command:
 /goal <check> passes, shown by running <command>, and <what must not change>. Stop after 5 attempts and report what still fails.
 ```
 
-`/goal` is judged from what appears in the conversation, so the condition must name output Claude will actually show. For work spanning sessions, keep progress in a file rather than in the chat. For anything on a schedule or unattended, hand over to `claude-loop-engineering` if it is installed.
+`/goal` is judged from what appears in the conversation, so the condition must name output Claude will actually show. For work spanning sessions, keep progress in a file rather than in the chat.
 
 ### Graph
 

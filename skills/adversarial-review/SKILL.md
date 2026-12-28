@@ -1,7 +1,7 @@
 ---
 name: adversarial-review
 description: >-
-  Dispatches an independent domain-expert subagent to hunt for holes, gaps and upgrades in a finished piece of work: a legal argument, sales pitch, architecture design, proposal, strategy memo, research write-up or contract. Returns a white-hat-style report of severity-ranked findings, each with the probe that exposes it and a remedy in the artifact's own idiom, plus a prioritised remediation plan. Use whenever the user has something already written and wants it attacked, pressure-tested, red-teamed, torn apart, stress-tested or reviewed before it goes out, or asks "what am I missing", "where are the holes", "what would a skeptic say", "how would opposing counsel attack this", "can this be simplified". Use it proactively before anything high-stakes leaves the building. For a decision NOT yet written up, use devils-advocate; for critique while iteratively producing an artifact, use plan-and-critique.
+  Dispatches an independent domain-expert subagent to hunt for holes, gaps and upgrades in a finished piece of work: a legal argument, sales pitch, architecture design, proposal, strategy memo, research write-up or contract. Returns a white-hat-style report of severity-ranked findings, each with the probe that exposes it and a remedy in the artifact's own idiom, plus a prioritised remediation plan. Use whenever the user has something already written and wants it attacked, pressure-tested, red-teamed, torn apart, stress-tested or reviewed before it goes out, or asks "what am I missing", "where are the holes", "what would a skeptic say", "how would opposing counsel attack this", "can this be simplified". For a decision NOT yet written up, use devils-advocate.
 ---
 
 # Adversarial Review
@@ -22,7 +22,7 @@ Use it when there is an **artifact that already exists** and the cost of it bein
 
 Route elsewhere when:
 - The user is weighing a decision they haven't written up — `devils-advocate` handles reasoning, inline, no artifact needed.
-- The user is still producing the thing — `plan-and-critique` runs critique inside the drafting loop.
+- The user is still producing the thing — finish the draft first.
 - It's a code diff — a code review skill or a code-reviewer agent fits better; this skill is aimed at documents and designs.
 - The ask is a proofread, a formatting pass, or a factual lookup. Adversarial review is expensive; don't spend it on typos.
 
@@ -78,7 +78,7 @@ Ask the user directly only where a gap remains that would misdirect the whole re
 Spawn **one** subagent with the `Agent` tool:
 
 - `subagent_type: "general-purpose"` — deliberately **not** `"fork"`. A fork inherits your context, which means it inherits any sympathy you've built up for the artifact while helping write it. Independence is the product here.
-- `model: "opus"` — the most capable model available, unless the user specified otherwise. Finding the non-obvious hole is exactly the task where model strength shows.
+- `model` — the most capable model available, unless the user specified otherwise. Finding the non-obvious hole is exactly the task where model strength shows.
 - `name` — something descriptive like `adversary-securities-law`, so you can follow up with `SendMessage` later. If the platform rejects `name`, you are yourself running inside a subagent (rosters are flat, so a subagent can't name-spawn another one) — retry without it and keep the agent id the tool returns instead. That id is your follow-up handle; capture it either way, because without a name it's the only one you get.
 
 Compose the prompt from this shape:

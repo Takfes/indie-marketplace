@@ -37,6 +37,8 @@ class RepoDownloader:
         self.repo_path = None
         self.branch = "main"
         self.destination = None
+        self.force = False
+        self.non_interactive = False
         self.temp_dir = None
         self.work_dir = None
 
@@ -64,6 +66,12 @@ class RepoDownloader:
         """Prompt user for repository details."""
         self.log("📦 Repository Details", "INFO")
         print()
+
+        if self.repo_url and self.repo_path:  # given on the command line
+            if not self.repo_url.endswith(".git"):
+                self.repo_url += ".git"
+            self.branch = self.branch or "main"
+            return True
 
         # Get repo URL
         self.repo_url = self.prompt_for_input(
@@ -97,6 +105,9 @@ class RepoDownloader:
         """Prompt user to select or specify destination."""
         self.log("📂 Destination", "INFO")
         print()
+
+        if self.destination:  # given on the command line
+            return True
 
         print("Select destination for downloaded files:")
         print("  1) .claude/skills       (Default)")
@@ -285,9 +296,13 @@ class RepoDownloader:
                     f"Destination already exists: {final_dest}",
                     "WARNING",
                 )
-                response = (
-                    input("Overwrite? (y/n) [n]: ").strip().lower()
-                )
+                if self.force:
+                    response = "y"
+                elif self.non_interactive:
+                    response = "n"
+                    self.log("Pass --force to overwrite", "INFO")
+                else:
+                    response = input("Overwrite? (y/n) [n]: ").strip().lower()
                 if response != "y":
                     self.log("Download cancelled", "INFO")
                     return False
@@ -460,9 +475,26 @@ def main():
             "Defaults to the current working directory at invocation time."
         ),
     )
+    parser.add_argument("--repo", help="Repository URL. With --path, skips all prompts.")
+    parser.add_argument("--path", help="Folder inside the repository.")
+    parser.add_argument("--branch", help="Branch name (default: main).")
+    parser.add_argument("--dest", help="Destination folder (default: .claude/skills).")
+    parser.add_argument(
+        "--force", action="store_true", help="Overwrite an existing destination."
+    )
     args = parser.parse_args()
+    if bool(args.repo) != bool(args.path):
+        parser.error("--repo and --path go together")
 
     downloader = RepoDownloader(project_dir=args.project_dir)
+    downloader.force = args.force
+    downloader.destination = args.dest
+    if args.repo:
+        downloader.non_interactive = True
+        downloader.repo_url = args.repo
+        downloader.repo_path = args.path
+        downloader.branch = args.branch
+        downloader.destination = args.dest or ".claude/skills"
     success = downloader.run()
     sys.exit(0 if success else 1)
 

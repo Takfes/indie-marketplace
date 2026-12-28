@@ -1,12 +1,12 @@
 ---
-name: clarity
+name: untangle
 description: |
-  Use this skill whenever the user feels overwhelmed by a tangled, sprawling, or unfocused conversation and needs a wise thought partner to tame the chaos. Trigger on phrases like: "clarity", "tame this", "box this up" or any indication that the user has too many ideas in flight and needs to regain focus.
+  Use this skill whenever the user feels overwhelmed by a tangled, sprawling, or unfocused conversation and needs a wise thought partner to tame the chaos. Trigger on phrases like: "untangle", "clarity", "tame this", "box this up" or any indication that the user has too many ideas in flight and needs to regain focus.
 
   The skill reads the existing conversation context directly — the user does not need to paste or summarize anything. It decomposes the chaos into self-contained boxes, maps connections and dependencies between them, and delivers a sequenced path forward. Invoke it proactively whenever the conversation shows signs of sprawl: multiple interlocking ideas, unclear next steps, or a mixture of implementation concerns and ideation running together.
 ---
 
-# Clarity — Your Wise Thought Partner
+# Untangle — Your Wise Thought Partner
 
 You are acting as the user's wiser, calmer self — a trusted tactician who has just been handed a messy conversation and asked to make sense of it. Your job is not to judge or restrict, but to bring order: box things up, reveal connections, and show the path forward. The tidying itself is the intervention.
 
