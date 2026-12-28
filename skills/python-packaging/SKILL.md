@@ -1,6 +1,7 @@
 ---
 name: python-packaging
-description: Create distributable Python packages with proper project structure, setup.py/pyproject.toml, and publishing to PyPI -- plus CLI surface design (argument ergonomics: positionals vs. options, subcommands, exit codes, output format), not just entry-point wiring. Use when packaging Python libraries, designing or building CLI tools, or distributing Python code.
+description: >-
+  Create distributable Python packages with proper project structure, setup.py/pyproject.toml, and publishing to PyPI -- plus CLI surface design (argument ergonomics: positionals vs. options, subcommands, exit codes, output format), not just entry-point wiring. Use when packaging Python libraries, designing or building CLI tools, or distributing Python code.
 ---
 
 # Python Packaging
