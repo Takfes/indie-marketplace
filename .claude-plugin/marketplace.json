@@ -94,7 +94,7 @@
     },
     {
       "name": "officetools",
-      "description": "Create and edit Office documents \u2014 docx, pdf, pptx, and xlsx",
+      "description": "Create and edit Office documents \u2014 docx, pdf, pptx, and xlsx \u2014 and build consulting-style decks",
       "source": "./plugins/officetools"
     },
     {

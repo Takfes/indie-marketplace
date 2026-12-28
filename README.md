@@ -80,7 +80,7 @@ copilot plugin install skillcraft@indie-marketplace
 - [pythonista](#plugin-pythonista) — Python development, packaging, testing, and refactoring skills
 - [thinktank](#plugin-thinktank) — thinking, planning, and ideation skills
 - [mattpocock](#plugin-mattpocock) — Matt Pocock's engineering skills — spec-driven development, TDD, code review, architecture
-- [officetools](#plugin-officetools) — create and edit Office documents — docx, pdf, pptx, and xlsx
+- [officetools](#plugin-officetools) — create and edit Office documents — docx, pdf, pptx, and xlsx — and build consulting-style decks
 - [frontend](#plugin-frontend) — frontend design and UI craft skills — design, iterate, and critique frontend interfaces
 - [database](#plugin-database) — SQL and data engineering skills — query review, optimization, and table profiling
 - [azdevops](#plugin-azdevops) — DevOps and infrastructure skills — containers, Kubernetes, CI/CD, and Azure DevOps
@@ -239,7 +239,7 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 
 <a id="plugin-officetools"></a>
 <details>
-<summary><strong>officetools</strong> — create and edit Office documents — docx, pdf, pptx, and xlsx</summary>
+<summary><strong>officetools</strong> — create and edit Office documents — docx, pdf, pptx, and xlsx — and build consulting-style decks</summary>
 
 | Skill | Source | Description |
 |---|---|---|
@@ -247,6 +247,9 @@ Run `/mcp-servers:setup` to see the menu and add the servers you want.
 | `pdf` | community | Read, merge, split, watermark, fill, encrypt, and OCR PDF files |
 | `pptx` | community | Create, read, and edit slide decks and presentations (.pptx/.potx) |
 | `xlsx` | community | Create, read, edit, and clean spreadsheets (.xlsx/.xlsm/.csv/.tsv) |
+| `hire-your-mck` | [Brian Lee](https://github.com/brianlee0113/hire-your-mck) | Consulting-style decks with native charts and a source workbook for every number (not affiliated with McKinsey) |
+
+`hire-your-mck` needs Python with `python-pptx`, `openpyxl`, `jsonschema` and `pillow`; it installs them on first run if missing.
 
 </details>
 
