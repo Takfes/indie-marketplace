@@ -398,10 +398,10 @@ plugins:
 
   # ---------------------------------------------------------------------------
   # officetools — Anthropic's document-format skills for creating and editing
-  # Office/PDF documents (docx, pdf, pptx, xlsx).
+  # Office/PDF documents (docx, pdf, pptx, xlsx), plus a consulting-deck skill.
   # ---------------------------------------------------------------------------
   - name: officetools
-    description: Create and edit Office documents — docx, pdf, pptx, and xlsx
+    description: Create and edit Office documents — docx, pdf, pptx, and xlsx — and build consulting-style decks
     skills:
       - name: docx
         source: community
@@ -422,6 +422,14 @@ plugins:
         source: community
         repo: "https://github.com/anthropics/skills"
         path: "skills/xlsx"
+
+      # McKinsey-style decks (unofficial). Installs python-pptx, openpyxl,
+      # jsonschema and pillow on first run; verify.py fetches source URLs.
+      - name: hire-your-mck
+        source: community
+        repo: "https://github.com/brianlee0113/hire-your-mck"
+        path: "plugin/skills/hire-your-mck"
+        notices: ["LICENSE"]
 
   # ---------------------------------------------------------------------------
   # frontend — frontend design and UI craft skills: layout/UX design
