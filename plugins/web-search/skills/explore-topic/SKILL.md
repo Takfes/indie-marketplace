@@ -84,10 +84,10 @@ If nobody can answer at a stop (scheduled run, subagent), take your own recommen
 
 ## Show the search
 
-The user must be able to see how you looked, at every step. Log each search in `searches.md`: the question behind it, the exact query, the pages opened, and what it gave, including nothing. Then:
+The user must be able to see how you looked, at every step. Work one question at a time. Write its step in `searches.md` before starting the next, never from memory afterwards: why this question, how it became a query, what came back, what you opened, what stood out, what you understand now, and the follow-up it led to. Then:
 
-- **At every stop**, show that step's log as a table, before the findings.
-- **After every round run alone**, post two or three lines: the questions worked on, the queries, what changed.
+- **At every stop**, show the steps since the last stop, before the findings.
+- **After every round run alone**, post two or three lines: the questions, the queries, what stood out, the next question and why it won.
 - **In the report**, end with the full log.
 
 Never list a page you did not open. A query that found nothing stays in the log: it shows where the gap is, and the user may know a better one.

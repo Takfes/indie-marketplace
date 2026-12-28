@@ -29,10 +29,15 @@ Steered: no
 ## searches.md
 
 ```
-## Step <n>: <scout | basics | first pass | round 2>
-| Question | Query | Opened | What it gave |
-|---|---|---|---|
-| <the question behind the search> | <exact query> | <pages read, linked> | <one line, or "nothing useful"> |
+## Step <n>: <the question>
+Why this question: <what in the last step raised it>
+Turning it into a query: <words kept or swapped, and why>
+Query: <exact text; one line per retry, with why the last one failed>
+What came back: <mix and quality of results, even if poor>
+Opened: <each page linked, with what it said>
+What stood out: <surprise, gap or disagreement>
+What I understand now: <one or two plain sentences>
+Follow-ups: <each one, which was taken first and why, which are parked>
 ```
 
 ## evidence.md
