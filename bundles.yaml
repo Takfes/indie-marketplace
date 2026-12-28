@@ -500,6 +500,11 @@ plugins:
         repo: "https://github.com/mvanhorn/last30days-skill"
         path: "skills/last30days"
 
+      # The research process on top of the fetchers here: scout, let the user
+      # steer on findings, then rounds with a separate reviewer and stop rules.
+      - name: explore-topic
+        source: local
+
       # Generic YouTube search/channel-fetch primitive via the yt-dlp CLI.
       - name: search-yt-dlp
         source: local
