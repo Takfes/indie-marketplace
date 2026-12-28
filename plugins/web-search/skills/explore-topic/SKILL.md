@@ -28,6 +28,7 @@ Take these from the message. Never open with an interview.
 Make `research/<topic-slug>/` in the working directory:
 
 - `board.md`: the questions and the state of each. Update it after every round; a later session resumes from it.
+- `searches.md`: every search, added as you make it.
 - `evidence.md`: one entry per finding.
 - `basics.md`: only when the purpose is to learn.
 - `report.md`: the write-up.
@@ -45,7 +46,7 @@ Formats are in `references/formats.md`. Read it before creating the first file. 
 | 5. Rounds | alone, until a stop rule applies | same |
 | 6. Write-up | `report.md` | same |
 
-**Scout.** Search the way a newcomer would: "X explained", "X vs <the usual method>", "difference between X and Y", "X simple example". Open the top results of each before anything specialised, and include Q&A pages: they show what people really get confused about. Open any link the user gave first; if it can't be read, say so.
+**Scout.** Search the way a newcomer would: "X explained", "X vs <the usual method>", "difference between X and Y", "X simple example". Open the top results of each before anything specialised, and include Q&A pages: they show what people really get confused about. Open any link the user gave first. If it can't be read, ask them to paste it, and do not answer that question as settled until then.
 
 Learn the vocabulary, the camps that disagree and the best sources. When the user brought questions, look for what those questions miss: the sources often argue about something they did not ask. Pick the perspectives here.
 
@@ -80,6 +81,18 @@ Ask the user to confirm or change 3 and 4. Then wait. **Their answer fixes what 
 5. Check the stop rules.
 
 If nobody can answer at a stop (scheduled run, subagent), take your own recommendation, carry on, and say so at the top of the report.
+
+## Show the search
+
+The user must be able to see how you looked, at every step. Log each search in `searches.md`: the question behind it, the exact query, the pages opened, and what it gave, including nothing. Then:
+
+- **At every stop**, show that step's log as a table, before the findings.
+- **After every round run alone**, post two or three lines: the questions worked on, the queries, what changed.
+- **In the report**, end with the full log.
+
+Never list a page you did not open. A query that found nothing stays in the log: it shows where the gap is, and the user may know a better one.
+
+**Sources from the user** go first and are tested like any other. Search for each of their main claims, then say what holds, what others dispute, and what it changes in your answer. When sources use one word for different things, say so and give a test the user can apply.
 
 ## Questions
 
@@ -164,4 +177,4 @@ Follow the report format in `references/formats.md`. Limits: `quick` 500 words, 
 - Include the strongest counter-evidence, not a token caveat.
 - Say which stop rule ended the run and what is still open.
 
-Finish in chat with the answer in three to five lines, the stop rule, the parked questions worth a next run, and the path to the report.
+Finish in chat with the questions and queries used, then the answer in three to five lines, the stop rule, the parked questions worth a next run, and the path to the report.

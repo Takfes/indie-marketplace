@@ -26,6 +26,15 @@ Steered: no
 - Must answer: blank until the steering stop.
 - Last changed: the round in which the answer, not the wording, last changed. The Dry rule reads this column.
 
+## searches.md
+
+```
+## Step <n>: <scout | basics | first pass | round 2>
+| Question | Query | Opened | What it gave |
+|---|---|---|---|
+| <the question behind the search> | <exact query> | <pages read, linked> | <one line, or "nothing useful"> |
+```
+
 ## evidence.md
 
 ```
@@ -61,7 +70,7 @@ Copy quotes from the opened page. No quote, no entry.
 <Unanswered questions and why. Parked questions worth a next run.>
 
 ## How this ran
-<Rounds, stop rule, date, who reviewed, any stop answered without the user.>
+<The searches.md tables. Rounds, stop rule, date, who reviewed, any stop answered without the user.>
 ```
 
 Leave out a section with nothing to say.
