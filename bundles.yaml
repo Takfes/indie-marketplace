@@ -14,7 +14,7 @@
 # plugin.dir (optional): folder under plugins/, when it isn't the plugin name.
 #
 # plugin.dependencies (optional, list): plugin names installed along with this
-# one. A plugin with only this is a bundle; its members' marketplace
+# one. A plugin with only this (no skills of its own) is a bundle; its members' marketplace
 # descriptions start with "Part of <bundle>:".
 #
 # marketplace.renames (optional, map): former plugin name → current name, so
@@ -105,15 +105,10 @@ plugins:
         repo: "https://github.com/anthropics/skills"
         path: "skills/skill-creator"
 
+      # From https://github.com/vercel-labs/skills (skills/find-skills), now
+      # hand-maintained so it asks before installing.
       - name: find-skills
-        source: community
-        repo: "https://github.com/vercel-labs/skills"
-        path: "skills/find-skills"
-
-      - name: agent-development
-        source: community
-        repo: "https://github.com/anthropics/claude-code"
-        path: "plugins/plugin-dev/skills/agent-development"
+        source: local
 
   # ---------------------------------------------------------------------------
   # mods — Claude Code mods. Everything sits under plugins/mods/, one plugin
@@ -342,13 +337,10 @@ plugins:
     description: Thinking, planning, and ideation skills — custom and community-sourced
     skills:
       # Custom skills (source of truth is skills/ in this repo)
-      - name: clarity
+      - name: untangle
         source: local
 
       - name: devils-advocate
-        source: local
-
-      - name: plan-and-critique
         source: local
 
       - name: adversarial-review
@@ -363,31 +355,14 @@ plugins:
         repo: "https://github.com/aiwithremy/claude-skills-llm-council"
         path: "."
 
-      - name: prd
-        source: community
-        repo: "https://github.com/github/awesome-copilot"
-        path: "skills/prd"
-
-      - name: claude-handoff
-        source: community
-        repo: "https://github.com/mattpocock/skills"
-        path: "skills/in-progress/claude-handoff"
-
-      - name: claude-loop-engineering
-        source: community
-        repo: "https://github.com/iamarvindh/claude-loop-engineering"
-        path: "skill"
-
-      - name: doc-coauthoring
-        source: community
-        repo: "https://github.com/anthropics/skills"
-        path: "skills/doc-coauthoring"
-
   # ---------------------------------------------------------------------------
   # mattpocock — Matt Pocock's engineering / spec-driven-development skills
   # ---------------------------------------------------------------------------
   - name: mattpocock
     description: Matt Pocock's engineering skills — spec-driven development, TDD, code review, architecture
+    # Several of these call `grilling`, which lives in essentials.
+    dependencies:
+      - essentials
     skills:
       # Wildcard group entry: fetches every skill directory found directly
       # under skills/engineering/ in one clone (see bundles.yaml header).
@@ -477,40 +452,20 @@ plugins:
         path: "skills/profiling-tables"
 
   # ---------------------------------------------------------------------------
-  # azdevops — containers, Kubernetes, CI/CD, and Azure DevOps skills.
+  # azdevops — devcontainers, Azure DevOps, and Kusto skills.
   # ---------------------------------------------------------------------------
   - name: azdevops
-    description: DevOps and infrastructure skills — containers, Kubernetes, CI/CD, Azure DevOps, and Kusto
+    description: DevOps and infrastructure skills — containers, Azure DevOps, and Kusto
     skills:
       - name: azure-kusto
         source: community
         repo: "https://github.com/microsoft/azure-skills"
         path: "skills/azure-kusto"
 
-      - name: multi-stage-dockerfile
-        source: community
-        repo: "https://github.com/github/awesome-copilot"
-        path: "skills/multi-stage-dockerfile"
-
       - name: devcontainer-setup
         source: community
         repo: "https://github.com/trailofbits/skills"
         path: "plugins/devcontainer-setup/skills/devcontainer-setup"
-
-      - name: helm-chart-scaffolding
-        source: community
-        repo: "https://github.com/wshobson/agents"
-        path: "plugins/kubernetes-operations/skills/helm-chart-scaffolding"
-
-      - name: kubernetes-specialist
-        source: community
-        repo: "https://github.com/jeffallan/claude-skills"
-        path: "skills/kubernetes-specialist"
-
-      - name: ci-cd-and-automation
-        source: community
-        repo: "https://github.com/addyosmani/agent-skills"
-        path: "skills/ci-cd-and-automation"
 
       # Needs `az extension add --name azure-devops` (one-time) on top of
       # the az CLI itself.
@@ -629,12 +584,9 @@ plugins:
   # build.py — there is no `hooks:` block because nothing is fetched upstream.
   # ---------------------------------------------------------------------------
   - name: essentials
-    description: Always-on baseline — session lifecycle hooks plus everyday grilling, handoff, onboarding, and terse-mode skills
+    description: Always-on baseline — session lifecycle hooks plus everyday grilling, handoff, teaching, and terse-mode skills
     skills:
       # Custom skills (source of truth is skills/ in this repo)
-      - name: onboard-project
-        source: local
-
       - name: tldr
         source: local
 
@@ -671,8 +623,3 @@ plugins:
         source: community
         repo: "https://github.com/trailofbits/skills"
         path: "plugins/git-cleanup/skills/git-cleanup"
-
-      - name: git-commit
-        source: community
-        repo: "https://github.com/github/awesome-copilot"
-        path: "skills/git-commit"

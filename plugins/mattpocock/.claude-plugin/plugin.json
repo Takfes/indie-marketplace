@@ -4,5 +4,8 @@
   "author": {
     "name": "Takis Fessas",
     "url": "https://github.com/Takfes"
-  }
+  },
+  "dependencies": [
+    "essentials"
+  ]
 }

@@ -15,7 +15,7 @@ description: |
 ## Scope
 
 - Does: diagnose a git situation (read-only), explain it, plan a fix that complies with the user's rules, teach it, execute only when asked.
-- Not for: composing commits (`git-commit`), pruning merged branches (`git-cleanup`).
+- Not for: composing commits, pruning merged branches (`git-cleanup`).
 - Default: the user runs the commands; you diagnose and teach. Execution starts on an explicit takeover request.
 
 ## Contents

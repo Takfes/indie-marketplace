@@ -581,7 +581,12 @@ def write_marketplace(config: dict) -> None:
     mp = config["marketplace"]
     plugins = config.get("plugins", [])
 
-    bundle_of = {d: p["name"] for p in plugins for d in p.get("dependencies", [])}
+    bundle_of = {
+        d: p["name"]
+        for p in plugins
+        if not any(p.get(k) for k in ("skills", "hooks", "vendor"))
+        for d in p.get("dependencies", [])
+    }
     manifest = {
         "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
         "name": mp["name"],

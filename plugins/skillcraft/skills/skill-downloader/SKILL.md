@@ -50,6 +50,19 @@ The script will guide you through:
 - Branch selection (defaults to `main`)
 - Destination folder choice
 
+### Without Prompts (use this from Claude Code)
+
+The Bash tool can't answer interactive prompts, so pass the details as options:
+
+```bash
+python3 /path/to/skills/skill-downloader/scripts/download_repo.py \
+  --project-dir "$(pwd)" \
+  --repo https://github.com/anthropics/skills \
+  --path skills/pdf
+```
+
+`--branch` defaults to `main` and `--dest` to `.claude/skills`. An existing folder is left alone unless you pass `--force`.
+
 ### Bash Fallback
 
 If Python isn't available, run the bash script **from the project root**. The script captures `pwd` at startup, so the working directory at invocation time determines where relative destinations resolve:
