@@ -29,6 +29,7 @@ Make `research/<topic-slug>/` in the working directory:
 
 - `board.md`: the questions and the state of each. Update it after every round; a later session resumes from it.
 - `evidence.md`: one entry per finding.
+- `basics.md`: only when the purpose is to learn.
 - `report.md`: the write-up.
 
 Formats are in `references/formats.md`. Read it before creating the first file. If the folder exists, resume from its board.
@@ -44,7 +45,18 @@ Formats are in `references/formats.md`. Read it before creating the first file. 
 | 5. Rounds | alone, until a stop rule applies | same |
 | 6. Write-up | `report.md` | same |
 
-**Scout.** Learn the vocabulary, the camps that disagree and the best sources. When the user brought questions, look for what those questions miss: the sources often argue about something they did not ask. Pick the perspectives here.
+**Scout.** Search the way a newcomer would: "X explained", "X vs <the usual method>", "difference between X and Y", "X simple example". Open the top results of each before anything specialised, and include Q&A pages: they show what people really get confused about. Open any link the user gave first; if it can't be read, say so.
+
+Learn the vocabulary, the camps that disagree and the best sources. When the user brought questions, look for what those questions miss: the sources often argue about something they did not ask. Pick the perspectives here.
+
+**Basics first, when the purpose is to learn.** Assume no background unless the user shows it. Before the first stop on either path, research and deliver `basics.md` in this order:
+
+1. What it is, in one or two plain sentences.
+2. How it differs from the ordinary version the user already knows. This is usually the real confusion, so settle it before anything else.
+3. One tiny example, small enough to check in your head, showing both side by side.
+4. The few terms needed to go on, each explained by that example.
+
+The user's own questions about basics are answered here, in this order rather than the order they were asked. Then the stop asks two things: what is still unclear, and which way to go next. If something is unclear, fix that with a new example before going on. Do not propose follow-ups on top of a gap.
 
 **First stop.** Show the draft questions with your recommended picks marked, the perspectives, and the purpose if you guessed it. Then wait.
 
@@ -80,6 +92,8 @@ A follow-up needs a trigger in the evidence. Name the finding.
 | **Surprise**: several sources raise something nobody asked | Does it change the answer? |
 | **Fit**: the evidence comes from a situation unlike the user's | Does it hold for them? |
 
+**One step at a time.** A question may only use ideas the user already has or the basics have explained. If it needs a term you have not introduced, it comes too early: park it. Put questions in the order someone would learn them, and never offer a mixed bag.
+
 **Swap test.** Replace the topic with another one. If the question still makes sense, it is too generic: rewrite or drop it. "What are the risks?" fails. This applies to your own draft questions too; the user's questions stay as they wrote them.
 
 **Make the user want the answer.** Build a question on a puzzle, a result that looks wrong, or a mistake people really make. Not a chapter title.
@@ -97,7 +111,7 @@ Open with one the user can picture without knowing the jargon. Never state a puz
 - where it breaks, and how you would notice
 - what the user could rebuild by hand
 
-Order them so each answer helps with the next.
+These come after the basics, not instead of them.
 
 **After the steering stop**, add a question only if a must-answer one depends on it. Park everything else on the board for the report. Never hold more than eight active questions.
 
