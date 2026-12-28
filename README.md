@@ -299,6 +299,7 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 | `firecrawl` | community | Firecrawl CLI for scraping and crawling |
 | `last30days` | community | Recent public discussion across social platforms |
 | `search-yt-dlp` | local | YouTube search/channel-fetch CLI primitive |
+| `consulting-digest` | local | Scan of new consulting-firm research, or a validated pitch on one topic |
 | `watch` | community | Watch a video (URL or file) through timestamped frames and a transcript |
 
 `watch` is from [`bradautomates/claude-video`](https://github.com/bradautomates/claude-video) by Bradley Bonanno, under the [MIT licence](plugins/web-search/skills/watch/LICENSE), copied unchanged. Its setup-check hook is not included; the skill checks its own setup on first use. With a Gemini, Groq or OpenAI key configured, it sends video or audio to that service.
