@@ -36,7 +36,7 @@ Available plugins:
 | `frontend` | `/plugin install frontend@indie-marketplace` |
 | `database` | `/plugin install database@indie-marketplace` |
 | `azdevops` | `/plugin install azdevops@indie-marketplace` |
-| `web-search` | `/plugin install web-search@indie-marketplace` |
+| `discovery` | `/plugin install discovery@indie-marketplace` |
 | `browser` | `/plugin install browser@indie-marketplace` |
 | `film-studio` | `/plugin install film-studio@indie-marketplace` |
 | `superpowers` | `/plugin install superpowers@indie-marketplace` |
@@ -84,7 +84,7 @@ copilot plugin install skillcraft@indie-marketplace
 - [frontend](#plugin-frontend) — frontend design and UI craft skills — design, iterate, and critique frontend interfaces
 - [database](#plugin-database) — SQL and data engineering skills — query review, optimization, and table profiling
 - [azdevops](#plugin-azdevops) — DevOps and infrastructure skills — containers, Azure DevOps, and Kusto
-- [web-search](#plugin-web-search) — web search, scraping, and discovery skills — Firecrawl, recent social discussion, YouTube lookup, and video watching
+- [discovery](#plugin-discovery) — search, scrape and explore the web — topic research and write-ups, Firecrawl, recent social discussion, consulting-firm publications, YouTube lookup, and video watching
 - [browser](#plugin-browser) — browser automation skill — general actions via the Playwright CLI
 - [film-studio](#plugin-film-studio) — video production skills — short films made entirely in code
 - [superpowers](#plugin-superpowers) — obra's methodology skills (TDD, debugging, brainstorming, code review, plans) with session-start skill-enforcement hook
@@ -289,9 +289,9 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 
 </details>
 
-<a id="plugin-web-search"></a>
+<a id="plugin-discovery"></a>
 <details>
-<summary><strong>web-search</strong> — web search, scraping, and discovery skills — Firecrawl, recent social discussion, YouTube lookup, and video watching</summary>
+<summary><strong>discovery</strong> — search, scrape and explore the web — topic research and write-ups, Firecrawl, recent social discussion, consulting-firm publications, YouTube lookup, and video watching</summary>
 
 | Skill | Source | Description |
 |---|---|---|
@@ -303,7 +303,7 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 | `consulting-digest` | local | Scan of new consulting-firm research, or a validated pitch on one topic |
 | `watch` | community | Watch a video (URL or file) through timestamped frames and a transcript |
 
-`watch` is from [`bradautomates/claude-video`](https://github.com/bradautomates/claude-video) by Bradley Bonanno, under the [MIT licence](plugins/web-search/skills/watch/LICENSE), copied unchanged. Its setup-check hook is not included; the skill checks its own setup on first use. With a Gemini, Groq or OpenAI key configured, it sends video or audio to that service.
+`watch` is from [`bradautomates/claude-video`](https://github.com/bradautomates/claude-video) by Bradley Bonanno, under the [MIT licence](plugins/discovery/skills/watch/LICENSE), copied unchanged. Its setup-check hook is not included; the skill checks its own setup on first use. With a Gemini, Groq or OpenAI key configured, it sends video or audio to that service.
 
 **Requires these CLIs:**
 

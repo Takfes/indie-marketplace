@@ -78,6 +78,7 @@ marketplace:
     url: https://github.com/Takfes
   renames:
     mods: mods-bundle
+    web-search: discovery
 
 plugins:
 
@@ -475,11 +476,11 @@ plugins:
         path: "skills/azure-devops-cli"
 
   # ---------------------------------------------------------------------------
-  # web-search — scraping, recent public discussion, YouTube search/lookup,
+  # discovery — scraping, recent public discussion, YouTube search/lookup,
   # and watching videos.
   # ---------------------------------------------------------------------------
-  - name: web-search
-    description: Web search, scraping, and discovery skills — Firecrawl, recent social discussion, YouTube lookup, and video watching
+  - name: discovery
+    description: Search, scrape and explore the web — topic research and write-ups, Firecrawl, recent social discussion, consulting-firm publications, YouTube lookup, and video watching
     skills:
       # Firecrawl's own umbrella skill — SKILL.md plus rules/. Deliberately
       # CLI + skill instead of Firecrawl's own MCP server: the skill teaches

@@ -113,9 +113,9 @@
       "source": "./plugins/azdevops"
     },
     {
-      "name": "web-search",
-      "description": "Web search, scraping, and discovery skills \u2014 Firecrawl, recent social discussion, YouTube lookup, and video watching",
-      "source": "./plugins/web-search"
+      "name": "discovery",
+      "description": "Search, scrape and explore the web \u2014 topic research and write-ups, Firecrawl, recent social discussion, consulting-firm publications, YouTube lookup, and video watching",
+      "source": "./plugins/discovery"
     },
     {
       "name": "browser",
@@ -145,6 +145,7 @@
     }
   ],
   "renames": {
-    "mods": "mods-bundle"
+    "mods": "mods-bundle",
+    "web-search": "discovery"
   }
 }
