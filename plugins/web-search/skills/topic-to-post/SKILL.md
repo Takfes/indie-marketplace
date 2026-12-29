@@ -19,7 +19,7 @@ Write for one person: what they asked, what they already know, what they would d
 
 ## The ideas
 
-An idea is a sentence someone could disagree with or repeat to a friend. "Limits" is a label, not an idea. Find the three to five that carry the topic and let everything else support one, or go. 
+An idea is a sentence someone could disagree with or repeat to a friend. "Limits" is a label, not an idea. Find the three to five that carry the topic and let everything else support one, or go.
 
 Before writing, show the user the ideas in order and what you left out, and wait for their answer. Changing the plan is cheap; changing the post is not. If they asked for no stops, go on and say so at the end.
 
