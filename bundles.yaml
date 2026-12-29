@@ -500,6 +500,15 @@ plugins:
         repo: "https://github.com/mvanhorn/last30days-skill"
         path: "skills/last30days"
 
+      # The exploration process on top of the fetchers here: a question tree that
+      # grows in parallel waves, one steering stop, then settles into findings.
+      - name: explore-topic
+        source: local
+
+      # The step after it: guidelines for turning findings into a post, with no fixed structure.
+      - name: topic-to-post
+        source: local
+
       # Generic YouTube search/channel-fetch primitive via the yt-dlp CLI.
       - name: search-yt-dlp
         source: local
