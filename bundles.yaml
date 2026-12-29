@@ -505,6 +505,10 @@ plugins:
       - name: explore-topic
         source: local
 
+      # The step after it: findings into a few core ideas, a post and a lookup card.
+      - name: topic-to-post
+        source: local
+
       # Generic YouTube search/channel-fetch primitive via the yt-dlp CLI.
       - name: search-yt-dlp
         source: local

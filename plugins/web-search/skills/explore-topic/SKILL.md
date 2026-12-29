@@ -51,7 +51,7 @@ If the folder exists, continue from the phase in `tree.md`. A finished run resta
 - what it is not, shown on the same example
 - the few terms needed to go on
 
-Check the first and third against two pages you opened, and recompute the example. Post the primer and carry on without waiting.
+Check the first and third against two pages you opened. Recompute the example, or for an event check who, where and when on a second page. Post the primer and carry on without waiting.
 
 **2. Grow.** Two waves, because the second needs the first. Wave 1 takes rungs 1 to 4 of the ladder, wave 2 takes rungs 5 to 7. The user's own questions go where they fit. Correct the primer after each wave. Do not start wave 2 while what it is or how it works is still stuck. Call the side agents after each wave.
 
@@ -65,7 +65,7 @@ Check the first and third against two pages you opened, and recompute the exampl
 
 Ask what is unclear and what to change, then wait. Fix anything unclear with a new example first. Their answer fixes the must-answer list. If nobody can answer, take your own recommendation and say so in the findings.
 
-**4. Peak.** Now work alone. Call the side agents once on what the user said, then run the chosen branches. After every wave, write the answers into `findings.md` and count the open questions. The peak is the highest count. It has passed when a wave leaves fewer open than it started with because questions were settled, not parked.
+**4. Peak.** Now work alone. Call the side agents once on what the user said, then run the chosen branches. After every wave, write the answers into `findings.md` and count the open questions. The peak is the highest count, and it may already have come before the steering stop. Do not add questions to create one. It has passed when a wave leaves fewer open than it started with because questions were settled, not parked.
 
 **5. Settle.** Admit a new question only if it fills a gap in the findings or explains a disagreement. Park the rest. Continue until a stop rule applies.
 
@@ -85,7 +85,9 @@ Ask what is unclear and what to change, then wait. Fix anything unclear with a n
 | 6. Confusion | What are the FAQs? What trips people up? What do online discussions argue about? |
 | 7. Limits | Where does it break? What do skeptics say? |
 
-The rungs say where to look, not how to word it: put this reader and this topic in every question.
+The rungs say where to look, not how to word it: put this reader and this topic in every question. Split a question that holds two.
+
+**For an event or a period**, read rung 1 as also who named it and when, 3 as how it unfolded and why, 4 as phases and places, 5 as what it left behind and how the name is used now. Prefer a question that explains the pattern over one that adds an episode.
 
 **The user's questions are a seed.** Answer them, then add up to three the same person would ask next. "Can I rebuild it by hand?" points to someone who wants the mechanism, not a list of tools.
 
@@ -101,7 +103,9 @@ A wave is up to eight open questions, researched in parallel.
 2. Merge what they return. Subagents never write files, and only you mark a question settled.
 3. Post an update: "Wave 3, settling: 6 searched, 5 settled, 1 new, 2 open." Then a line per question with the query, the answer, what stood out and what it led to.
 
-A question is `open`, `settled`, `parked` (say why) or `stuck` (say what is missing). **Stuck is never settled.** A blocked page is not a chance to answer from memory. Retry once with another kind of source. After that the findings say "not answered". If only a page the user linked can settle it, ask them to paste it.
+Write each wave into the tree and trace before the next one starts.
+
+A question is `open`, `settled`, `weak` (answered, but short of the proof below), `parked` (say why) or `stuck` (say what is missing). Only `open` counts as open. **Stuck is never settled.** A blocked page is not a chance to answer from memory. Retry once with another kind of source. After that the findings say "not answered". If only a page the user linked can settle it, ask them to paste it.
 
 ## Side agents
 
@@ -121,8 +125,10 @@ No subagents: write the outsider's list yourself from the topic alone, before re
 ## Sources
 
 - Open the page. A search snippet is not evidence.
-- **Settled** means: a fact has one primary source or two independent ones; a judgement has two and the strongest opposing case; an explanation has an authoritative source and nothing against it left unexplained. Pages repeating one original count once.
-- Discussions show what confuses people. They do not prove facts. A seller's page shows what they claim.
+- **Settled** means: a fact has one primary source or two independent ones; a judgement has two and the strongest opposing case; an explanation has an authoritative source and nothing against it left unexplained. Pages repeating one original count once, and one encyclopedia is one source however many of its pages you open. A must-answer question needs something beyond encyclopedias.
+- Discussions show what confuses people. They do not prove facts, and one thread shows only that one person asked. If the big forums are blocked, try mailing lists, issue trackers and blog comments, twice at most. A seller's page shows what they claim.
+- For "X is better than Y", say who measured it, on how much data, and what they measured.
+- You may run your own calculation. Label it, give the settings and keep the script.
 - Test the user's own sources like any other.
 - When sources use one word for different things, say so and give a test the reader can apply.
 - Flag anything old enough to have changed.
@@ -132,12 +138,12 @@ No subagents: write the outsider's list yourself from the topic alone, before re
 
 Check after every wave that follows steering. The first that applies ends the run:
 
-- **Settled**: the wave raised nothing that would change the findings, and every must-answer question is settled, or stuck after its retry.
+- **Settled**: the wave raised nothing that would change the findings, and every must-answer question is settled, or weak or stuck after a retry.
 - **Dry**: two waves in a row changed no answer.
 - **Budget**: the wave limit is reached. This is not settling, so say it. If open questions were still rising, the topic is too broad: propose a split.
 - **User**: they say it is enough.
 
-Then give a fresh subagent `references/reviewer.md`, `tree.md`, `trace.md` and `findings.md`, without your reasoning. Correct or remove failed claims, label weak answers, and give all broken answers one extra wave together, once. No subagents: do it as a separate pass and say so.
+Then give a fresh subagent `references/reviewer.md`, `tree.md`, `trace.md` and `findings.md`, without your reasoning. Correct or remove failed claims, label weak answers, and give all broken answers one extra wave together, once. This catches errors the author misses, so do not skip it. No subagents: do it as a separate pass and call it "not independent" in the summary.
 
 ## Writing the findings
 
