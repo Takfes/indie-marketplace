@@ -8,7 +8,7 @@ Purpose: <learn | decide | produce>, <one line>
 Reader: <field, level, what they already use, why now> (stated | guessed)
 Spirit: <what their questions are really after>
 Depth: standard (3 waves after steering)
-Phase: seed | grow | steering | peak | settle | draft
+Phase: seed | grow | steering | peak | settle | findings
 Must answer: <ids, fixed at steering>
 
 - 1 What is it, and what is it not? [settled, w1] The same members, seen again and again
@@ -18,12 +18,12 @@ Must answer: <ids, fixed at steering>
     - 2.1.1 What breaks if it does? [open]
 - 3 Which tool runs it fastest? [parked: about tools, not the concept]
 
-| Wave | Phase | Searched | New | Settled | Open after | Changed in the draft |
+| Wave | Phase | Searched | New | Settled | Open after | Answers changed |
 |---|---|---|---|---|---|---|
 
 Side agents
 - w1, both: compare it with the reader's usual method. Taken as 2.2
-- w1, outsider: who invented it. Not taken: would not change the draft
+- w1, outsider: who invented it. Not taken: would not change the findings
 ```
 
 ## trace.md
@@ -41,7 +41,7 @@ Understood now: <one or two plain sentences>
 Led to: <new questions, taken or parked, with the reason>
 ```
 
-A search that found nothing stays in the trace. Never list a page nobody opened. Record a quote only if you saw the page text itself. If a tool summarised the page, write "summary" and do not quote it in the draft.
+A search that found nothing stays in the trace. Never list a page nobody opened. Record a quote only if you saw the page text itself. If a tool summarised the page, write "summary" and do not quote it in the findings.
 
 ## resources.md
 
@@ -51,23 +51,22 @@ A search that found nothing stays in the trace. Never list a page nobody opened.
 | [title](url) | guide, paper, video, discussion, course | newcomer, working, expert | <one line> | yes, or not read: <why> |
 ```
 
-## draft.md
+## findings.md
 
 ```
 # <Topic>
-<The answer in two to four sentences.>
+Reader: <one line>    Spirit: <one line>    Run: <date, waves, stop rule>
 
-## The idea in one example          (the primer)
-## What it is not                   (anchors: same, different)
-## <One section per main branch>
-## What it is used for
-## What confuses people
-## Where it breaks, and where sources disagree
-## Recommendation                   (only to decide)
-## Test yourself                    (only to learn; answers underneath)
-## Where to read more               (the best of resources.md)
-## Still open                       (stuck and parked branches, with reasons)
-## How this ran                     (final tree, wave counts, stop rule, queries, who reviewed)
+## Summary                    (200 words at most)
+## The idea in one example    (the primer: what it is, the example, what it is not, terms)
+## Answers
+### 2.1 <Question> [settled | weak | not answered]
+<40 to 120 words, link beside each claim. **Inference:** for your own conclusions.>
+## Where sources disagree
+## What surprised             (what stood out in the trace, one line each)
+## Not answered, and parked   (with reasons)
+## Resources                  (best first, from resources.md)
+## How this ran               (final tree, wave counts, queries, who reviewed)
 ```
 
 Leave out a section with nothing to say.

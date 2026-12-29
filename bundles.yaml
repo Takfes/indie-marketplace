@@ -501,7 +501,7 @@ plugins:
         path: "skills/last30days"
 
       # The exploration process on top of the fetchers here: a question tree that
-      # grows in parallel waves, one steering stop, then settles into a draft.
+      # grows in parallel waves, one steering stop, then settles into findings.
       - name: explore-topic
         source: local
 
