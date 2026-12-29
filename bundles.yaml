@@ -505,7 +505,7 @@ plugins:
       - name: explore-topic
         source: local
 
-      # The step after it: findings into a post that answers each question, and a lookup card.
+      # The step after it: guidelines for turning findings into a post, with no fixed structure.
       - name: topic-to-post
         source: local
 

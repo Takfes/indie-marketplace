@@ -91,7 +91,7 @@ The rungs say where to look, not how to word it: put this reader and this topic 
 
 **The user's questions are a seed.** Keep their wording in the tree, since a post will answer them one by one. Answer them, then add up to three the same person would ask next. "Can I rebuild it by hand?" points to someone who wants the mechanism, not a list of tools.
 
-**One real case.** Whoever writes from the findings cannot invent it. For a method, find public data and run it: the question, the settings, the result against the usual alternative at its best, and the script. For an event, find one episode, person or law with a primary document or solid figures. No case found: say so under "Not answered".
+**One real case, if the topic has one.** Whoever writes from the findings cannot invent it. For a method, public data you can run is best: the question, the settings, the result against the usual alternative at its best, and the script. For an event, find one episode, person or law with a primary document or solid figures. No case found: say so under "Not answered".
 
 **Stay on the concept.** Would most people learning it want the answer? If it matters only to one industry, tool, dataset or paper, park it. If the purpose is to decide or produce, the user's own case counts as the concept.
 
