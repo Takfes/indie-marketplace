@@ -122,7 +122,6 @@ Open with one the user can picture without knowing the jargon. Never state a puz
 - what it adds over the nearest thing the user already knows
 - how it works in the smallest case that still shows the idea, then built up
 - where it breaks, and how you would notice
-- what the user could rebuild by hand
 
 These come after the basics, not instead of them.
 
@@ -170,7 +169,7 @@ If the evidence undermines a must-answer question itself, say so in the report. 
 Follow the report format in `references/formats.md`. Limits: `quick` 500 words, `standard` 1,000, `deep` 1,800, sources excluded.
 
 - Answer first. If the purpose is to decide, end in a recommendation and what would change it.
-- If the purpose is to learn, build up from the smallest example, explain each term when it first appears, and end with three questions the user can test themselves on. Each worked example is a file they can change: a spreadsheet with live formulas when they ask for Excel or the maths is arithmetic.
+- If the purpose is to learn, build up from the smallest example, explain each term when it first appears, and end with three questions the user can test themselves on.
 - Put the link beside each claim, not in a list at the end.
 - Mark your own conclusions as **Inference**. Everything unmarked must be in a linked source.
 - Keep targets, plans and forecasts apart from measured results.
