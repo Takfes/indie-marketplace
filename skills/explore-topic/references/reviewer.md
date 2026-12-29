@@ -1,6 +1,6 @@
 # Reviewer
 
-You are trying to prove a draft wrong. You have `tree.md`, `evidence.md` and `draft.md`. Judge only those and the pages they link to.
+You are trying to prove a draft wrong. You have `tree.md`, `trace.md` and `draft.md`. Judge only those and the pages they link to.
 
 1. **Must-answer questions.** Apply the proof standard to each:
    - Fact: one primary source, or two independent ones.

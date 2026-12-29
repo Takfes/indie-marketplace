@@ -14,42 +14,34 @@ Must answer: <ids, fixed at steering>
 - 1 What is it, and what is it not? [settled, w1] The same members, seen again and again
   - 1.1 How is it unlike ordinary regression? [settled, w1] It knows which rows share a member
 - 2 How is it unlike time series? [settled, w1] It learns across members too
-  - 2.1 Does the past carry over? [settled, w2, from E9] Not in the standard form
-    - 2.1.1 What breaks if it does? [open, from E14]
+  - 2.1 Does the past carry over? [settled, w2] Not in the standard form
+    - 2.1.1 What breaks if it does? [open]
 - 3 Which tool runs it fastest? [parked: about tools, not the concept]
 
-| Wave | Phase | Searched | Raised | Settled | Open after | Changed in the draft |
+| Wave | Phase | Searched | New | Settled | Open after | Changed in the draft |
 |---|---|---|---|---|---|---|
-```
 
-Each question has one parent. If a second finding raises it too, add "also from E<n>".
+Side agents
+- w1, both: compare it with the reader's usual method. Taken as 2.2
+- w1, outsider: who invented it. Not taken: would not change the draft
+```
 
 ## trace.md
 
 ```
 ## 2.1 Does the past carry over? (wave 2)
-Raised by: <seed | ladder | user | spirit | E9, what the finding said>
+Raised by: <seed | ladder | user | side agent | the finding, in one line>
 Query: <exact text; one line per retry, with why the last one failed>
 Came back: <mix and quality of results, even if poor>
-Opened: <each page, linked>
+Findings:
+- <claim> | <quote, or "summary"> | <title, link, date> | <primary, independent, discussion, seller>
+Blocked: <pages that could not be read>
 Stood out: <surprise, gap or disagreement>
 Understood now: <one or two plain sentences>
-Led to: <new questions, admitted or parked, with the reason>
+Led to: <new questions, taken or parked, with the reason>
 ```
 
-A search that found nothing stays in the trace. Never list a page nobody opened.
-
-## evidence.md
-
-```
-### E12 (question 2.1, wave 2)
-Claim: <one sentence>
-Quote: "<the words on the page that support it>", or: summary
-Source: <title>, <url>, published <date or "undated">, opened <date>
-Type: primary | independent | discussion | seller | repeat of <original>
-```
-
-Record a quote only if you saw the page text itself. If a tool summarised the page, write "summary", even if the tool put words in quotation marks, and do not quote it in the draft.
+A search that found nothing stays in the trace. Never list a page nobody opened. Record a quote only if you saw the page text itself. If a tool summarised the page, write "summary" and do not quote it in the draft.
 
 ## resources.md
 
