@@ -295,7 +295,7 @@ For a database connection, add `dbhub` with `/mcp-servers:setup`.
 
 | Skill | Source | Description |
 |---|---|---|
-| `explore-topic` | local | Explore an open topic: scout, steer on real findings, then research rounds with a separate reviewer and stop rules |
+| `explore-topic` | local | Explore a concept as a growing tree of questions: basics first, parallel search waves, one steering stop, then a draft once it settles |
 | `firecrawl` | community | Firecrawl CLI for scraping and crawling |
 | `last30days` | community | Recent public discussion across social platforms |
 | `search-yt-dlp` | local | YouTube search/channel-fetch CLI primitive |

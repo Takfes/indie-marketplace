@@ -500,8 +500,8 @@ plugins:
         repo: "https://github.com/mvanhorn/last30days-skill"
         path: "skills/last30days"
 
-      # The research process on top of the fetchers here: scout, let the user
-      # steer on findings, then rounds with a separate reviewer and stop rules.
+      # The exploration process on top of the fetchers here: a question tree that
+      # grows in parallel waves, one steering stop, then settles into a draft.
       - name: explore-topic
         source: local
 
