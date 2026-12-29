@@ -11,7 +11,8 @@ You are trying to prove a set of findings wrong. You have `tree.md`, `trace.md` 
 2. **Three claims the findings depend on most.** Open their sources. Does the page say it?
 3. **One search against the findings.** Pick its weakest answer and search for the best case against it, in a kind of source the findings did not use.
 4. **The reader.** Could the reader described in `tree.md` follow it from the first line? Name the first sentence that uses an idea not yet explained.
-5. **Drift.** Name any section about one industry, tool or case instead of the concept.
+5. **The real case.** Run its script on a copy. Was the rival treated fairly: same tries, same rules, its best version?
+6. **Drift.** Name any section about one industry, tool or case instead of the concept.
 
 Return only this:
 

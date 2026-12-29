@@ -62,6 +62,8 @@ Reader: <one line>    Spirit: <one line>    Run: <date, waves, stop rule>
 ## Answers
 ### 2.1 <Question> [settled | weak | not answered]
 <40 to 120 words, link beside each claim. **Inference:** for your own conclusions.>
+## One real case             (the question, what was done, the result, what it does not show, the script or document)
+## What beginners get wrong    (the mistake, what it leads to, who says so)
 ## Where sources disagree
 ## What surprised             (what stood out in the trace, one line each)
 ## Not answered, and parked   (with reasons)

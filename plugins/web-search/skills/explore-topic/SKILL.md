@@ -78,18 +78,20 @@ Ask what is unclear and what to change, then wait. Fix anything unclear with a n
 | Rung | Look for |
 |---|---|
 | 1. Identity | What is it? What is it not? |
-| 2. Anchors | Which similar concepts does the reader know? What is the same, what differs? |
+| 2. Anchors | Which similar concepts does the reader know? What is the same, what differs? What did people do before or instead, and what did that cost them? |
 | 3. Mechanism | How does it work in the smallest example? |
 | 4. Kinds | What are the main versions, and what does each change in that example? |
-| 5. Use | What are its popular uses, and what do they share? |
-| 6. Confusion | What are the FAQs? What trips people up? What do online discussions argue about? |
+| 5. Use | What are its popular uses, and what do they share? What does one real case look like from start to result? |
+| 6. Confusion | What are the FAQs? Which mistakes do beginners make, and what do experienced people check first? What do online discussions argue about? |
 | 7. Limits | Where does it break? What do skeptics say? |
 
 The rungs say where to look, not how to word it: put this reader and this topic in every question. Split a question that holds two.
 
 **For an event or a period**, read rung 1 as also who named it and when, 3 as how it unfolded and why, 4 as phases and places, 5 as what it left behind and how the name is used now. Prefer a question that explains the pattern over one that adds an episode.
 
-**The user's questions are a seed.** Answer them, then add up to three the same person would ask next. "Can I rebuild it by hand?" points to someone who wants the mechanism, not a list of tools.
+**The user's questions are a seed.** Keep their wording in the tree, since a post will answer them one by one. Answer them, then add up to three the same person would ask next. "Can I rebuild it by hand?" points to someone who wants the mechanism, not a list of tools.
+
+**One real case.** Whoever writes from the findings cannot invent it. For a method, find public data and run it: the question, the settings, the result against the usual alternative at its best, and the script. For an event, find one episode, person or law with a primary document or solid figures. No case found: say so under "Not answered".
 
 **Stay on the concept.** Would most people learning it want the answer? If it matters only to one industry, tool, dataset or paper, park it. If the purpose is to decide or produce, the user's own case counts as the concept.
 
